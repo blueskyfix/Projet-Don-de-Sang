@@ -30,27 +30,42 @@
     --shadow-md: 0 8px 30px rgba(0,0,0,0.12);
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  * {     box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;}
 
   body {
+    height: 100%;
+    overflow: hidden;
     font-family: 'Nunito', sans-serif;
     background: #EDEDED;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    overflow: hidden;
+    touch-action: manipulation;
   }
 
   /* PHONE WRAPPER */
   .phone {
-    width: 390px;
-    height: 844px;
+    width: 100%;
+    max-width: 390px;
+    height: 100vh;
+    max-height: 844px;
+    margin: 0 auto;
     background: var(--white);
-    border-radius: 40px;
-    overflow: hidden;
     position: relative;
+    overflow: hidden;
     box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+    border-radius: 40px;
+    border-radius: 0;
+  }
+  @media (min-width: 400px) {
+    .phone {
+      border-radius: 40px;
+      margin: 20px auto;
+      height: 844px;
+    }
   }
 
   /* SCREENS */
@@ -62,10 +77,38 @@
     overflow-x: hidden;
     display: none;
     flex-direction: column;
+    -webkit-overflow-scrolling: touch; /* SMOOTH SCROLL IOS */
     scrollbar-width: none;
+    scroll-behavior: smooth;
   }
-  .screen::-webkit-scrollbar { display: none; }
+    .screen::-webkit-scrollbar { 
+    display: none; 
+    width: 0;
+    background: transparent;
+  }
   .screen.active { display: flex; }
+
+    .screen::before {
+    content: '';
+    height: env(safe-area-inset-top);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: inherit;
+    z-index: 1;
+  }
+
+  .screen::after {
+    content: '';
+    height: env(safe-area-inset-bottom);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: inherit;
+    z-index: 1;
+  }
 
   /* ===== SPLASH ===== */
   #splash {
@@ -74,6 +117,7 @@
     align-items: center;
     flex-direction: column;
     gap: 24px;
+    padding-top: env(safe-area-inset-top);
   }
   .splash-logo { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .splash-logo img { width: 90px; }
@@ -135,14 +179,39 @@
   .auth-image { width: 100%; height: 120px; object-fit: cover; margin-top: 16px; border-radius: var(--radius); background: var(--grey2); }
 
   /* ===== TOP BAR ===== */
-  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; position: sticky; top: 0; background: #fff; z-index: 10; border-bottom: 1px solid var(--grey2); }
+  .topbar {     position: sticky;
+    top: env(safe-area-inset-top);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: #fff;
+    z-index: 50;
+    border-bottom: 1px solid var(--grey2);
+    backdrop-filter: blur(10px); }
+ 
+
   .topbar-title { font-family: 'Poppins'; font-weight: 700; font-size: 17px; color: var(--text); }
   .topbar-back { width: 34px; height: 34px; border-radius: 50%; background: var(--grey); display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; font-size: 16px; color: var(--text); }
   .topbar-bell { width: 34px; height: 34px; border-radius: 50%; background: var(--grey); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
   .bell-dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; background: var(--red); border-radius: 50%; border: 2px solid #fff; }
 
   /* ===== BOTTOM NAV ===== */
-  .bottom-nav { display: flex; align-items: center; justify-content: space-around; padding: 10px 0 20px; background: #fff; border-top: 1px solid var(--grey2); position: sticky; bottom: 0; z-index: 10; }
+  .bottom-nav {     position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 10px 0 20px;
+    background: #fff;
+    border-top: 1px solid var(--grey2);
+    z-index: 100;
+    box-shadow: 0 -2px 20px rgba(0,0,0,0.1);
+    margin-bottom: env(safe-area-inset-bottom);}
   .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; flex: 1; }
   .nav-item .nav-icon { font-size: 20px; color: var(--grey3); }
   .nav-item .nav-label { font-size: 10px; color: var(--grey3); font-weight: 600; }
