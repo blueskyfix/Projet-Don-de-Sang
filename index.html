@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HEMOLINK</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --red: #E53935;
+    --red-light: #FFEBEE;
+    --red-dark: #B71C1C;
+    --dark: #1A1A2E;
+    --dark-navy: #16213E;
+    --grey: #F5F5F7;
+    --grey2: #EEEEEE;
+    --grey3: #9E9E9E;
+    --text: #212121;
+    --text2: #616161;
+    --white: #FFFFFF;
+    --green: #4CAF50;
+    --orange: #FF9800;
+    --blue: #2196F3;
+    --yellow: #FFC107;
+    --purple: #9C27B0;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-md: 0 8px 30px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #EDEDED;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* PHONE WRAPPER */
+  .phone {
+    width: 390px;
+    height: 844px;
+    background: var(--white);
+    border-radius: 40px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+  }
+
+  /* SCREENS */
+  .screen {
+    position: absolute;
+    inset: 0;
+    background: var(--white);
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: none;
+    flex-direction: column;
+    scrollbar-width: none;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+  .screen.active { display: flex; }
+
+  /* ===== SPLASH ===== */
+  #splash {
+    background: #fff;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .splash-logo { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .splash-logo img { width: 90px; }
+  .splash-logo .logo-text { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 28px; color: var(--red); letter-spacing: 2px; }
+  .splash-progress-bar { width: 200px; height: 4px; background: var(--grey2); border-radius: 4px; overflow: hidden; }
+  .splash-fill { height: 100%; background: var(--red); border-radius: 4px; width: 35%; animation: splashLoad 2s ease forwards; }
+  @keyframes splashLoad { to { width: 100%; } }
+  .splash-text { font-size: 13px; color: var(--grey3); }
+
+  /* ===== ONBOARDING ===== */
+  #onboarding {
+    background: #fff;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 28px;
+  }
+  .onboard-inner { width: 100%; max-width: 340px; text-align: center; }
+  .onboard-logo { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 32px; }
+  .onboard-logo img { width: 36px; }
+  .onboard-logo span { font-family: 'Poppins'; font-weight: 700; font-size: 22px; color: var(--red); letter-spacing: 1px; }
+  .onboard-title { font-family: 'Poppins'; font-weight: 700; font-size: 26px; color: var(--text); margin-bottom: 10px; }
+  .onboard-sub { font-size: 14px; color: var(--text2); margin-bottom: 36px; line-height: 1.5; }
+  .profile-label { font-family: 'Poppins'; font-weight: 700; font-size: 16px; color: var(--text); margin-bottom: 20px; }
+  .card-choice { border-radius: var(--radius); padding: 24px 22px; text-align: left; cursor: pointer; margin-bottom: 16px; position: relative; overflow: hidden; }
+  .card-choice.red { background: var(--red); color: #fff; }
+  .card-choice.dark { background: var(--dark-navy); color: #fff; }
+  .card-choice .choice-icon { font-size: 24px; margin-bottom: 10px; }
+  .card-choice .choice-title { font-family: 'Poppins'; font-weight: 700; font-size: 17px; margin-bottom: 6px; }
+  .card-choice .choice-desc { font-size: 13px; opacity: 0.85; line-height: 1.4; margin-bottom: 14px; }
+  .card-choice .choice-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 8px 18px; border-radius: 20px; font-size: 13px; font-family: 'Nunito'; font-weight: 700; cursor: pointer; }
+  .onboard-footer { font-size: 12px; color: var(--grey3); margin-top: 20px; display: flex; align-items: center; gap: 8px; justify-content: center; }
+  .avatar-group { display: flex; }
+  .avatar-group img { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; margin-left: -6px; object-fit: cover; background: var(--grey2); }
+
+  /* ===== AUTH ===== */
+  #login, #register-donor, #register-center {
+    padding: 0;
+    flex-direction: column;
+  }
+  .auth-header { padding: 56px 24px 24px; }
+  .auth-back { width: 36px; height: 36px; border-radius: 50%; background: var(--grey); display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; font-size: 18px; color: var(--text); margin-bottom: 20px; }
+  .auth-logo-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .auth-logo-wrap img { width: 50px; }
+  .auth-logo-wrap span { font-family: 'Poppins'; font-weight: 700; font-size: 22px; color: var(--red); }
+  .auth-subtitle { text-align: center; font-size: 14px; color: var(--text2); line-height: 1.5; margin-bottom: 24px; }
+  .auth-form { padding: 0 24px 40px; flex: 1; }
+  .form-field { margin-bottom: 16px; }
+  .form-field label { display: block; font-size: 13px; font-weight: 700; color: var(--text2); margin-bottom: 6px; }
+  .form-field .input-wrap { position: relative; }
+  .form-field .input-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--grey3); font-size: 16px; }
+  .form-field input { width: 100%; padding: 13px 14px 13px 42px; border: 1.5px solid var(--grey2); border-radius: var(--radius-sm); font-size: 14px; font-family: 'Nunito'; color: var(--text); background: var(--grey); outline: none; transition: border-color 0.2s; }
+  .form-field input:focus { border-color: var(--red); background: #fff; }
+  .form-field .eye-btn { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--grey3); background: none; border: none; font-size: 16px; }
+  .forgot { text-align: right; font-size: 12px; color: var(--red); font-weight: 700; margin-top: -8px; margin-bottom: 16px; cursor: pointer; }
+  .btn-primary { width: 100%; padding: 15px; background: var(--red); color: #fff; border: none; border-radius: var(--radius-sm); font-family: 'Poppins'; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 8px; transition: opacity 0.2s; }
+  .btn-primary:active { opacity: 0.85; }
+  .auth-switch { text-align: center; margin-top: 20px; font-size: 13px; color: var(--text2); }
+  .auth-switch span { color: var(--red); font-weight: 700; cursor: pointer; }
+  .auth-image { width: 100%; height: 120px; object-fit: cover; margin-top: 16px; border-radius: var(--radius); background: var(--grey2); }
+
+  /* ===== TOP BAR ===== */
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; position: sticky; top: 0; background: #fff; z-index: 10; border-bottom: 1px solid var(--grey2); }
+  .topbar-title { font-family: 'Poppins'; font-weight: 700; font-size: 17px; color: var(--text); }
+  .topbar-back { width: 34px; height: 34px; border-radius: 50%; background: var(--grey); display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; font-size: 16px; color: var(--text); }
+  .topbar-bell { width: 34px; height: 34px; border-radius: 50%; background: var(--grey); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+  .bell-dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; background: var(--red); border-radius: 50%; border: 2px solid #fff; }
+
+  /* ===== BOTTOM NAV ===== */
+  .bottom-nav { display: flex; align-items: center; justify-content: space-around; padding: 10px 0 20px; background: #fff; border-top: 1px solid var(--grey2); position: sticky; bottom: 0; z-index: 10; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; flex: 1; }
+  .nav-item .nav-icon { font-size: 20px; color: var(--grey3); }
+  .nav-item .nav-label { font-size: 10px; color: var(--grey3); font-weight: 600; }
+  .nav-item.active .nav-icon { color: var(--red); }
+  .nav-item.active .nav-label { color: var(--red); }
+  .nav-center { width: 52px; height: 52px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; margin-top: -24px; box-shadow: 0 4px 16px rgba(229,57,53,0.4); cursor: pointer; }
+  .nav-center .nav-icon { font-size: 22px; color: #fff; }
+
+  /* ===== DONOR DASHBOARD ===== */
+  #donor-home { background: var(--grey); }
+  .donor-header { background: #fff; padding: 56px 20px 20px; }
+  .donor-header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .donor-logo { display: flex; align-items: center; gap: 6px; }
+  .donor-logo img { width: 28px; }
+  .donor-logo span { font-family: 'Poppins'; font-weight: 800; font-size: 16px; color: var(--red); }
+  .donor-profile { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .donor-avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: var(--grey2); border: 2px solid var(--red); }
+  .donor-info h2 { font-family: 'Poppins'; font-weight: 700; font-size: 17px; color: var(--text); }
+  .donor-info p { font-size: 12px; color: var(--grey3); display: flex; align-items: center; gap: 4px; }
+  .donor-info p span { color: var(--red); font-weight: 700; }
+  .next-don-card { background: linear-gradient(135deg, #fff, #FFF5F5); border: 1px solid #FFCDD2; border-radius: var(--radius); padding: 16px; }
+  .next-don-label { font-size: 12px; font-weight: 700; color: var(--text2); margin-bottom: 4px; }
+  .next-don-status { background: #E8F5E9; color: var(--green); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; display: inline-block; margin-bottom: 8px; }
+  .progress-bar { height: 8px; background: var(--grey2); border-radius: 4px; overflow: hidden; margin-bottom: 6px; }
+  .progress-fill { height: 100%; border-radius: 4px; }
+  .progress-fill.red { background: var(--red); }
+  .progress-fill.green { background: var(--green); }
+  .progress-fill.orange { background: var(--orange); }
+  .progress-text { font-size: 11px; color: var(--grey3); }
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px 20px; }
+  .stat-card { background: #fff; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); text-align: center; }
+  .stat-card .stat-val { font-family: 'Poppins'; font-weight: 800; font-size: 28px; color: var(--text); }
+  .stat-card .stat-sub { font-size: 10px; color: var(--red); font-weight: 700; }
+  .stat-card .stat-label { font-size: 11px; color: var(--grey3); margin-top: 2px; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; padding: 0 20px 12px; }
+  .section-header h3 { font-family: 'Poppins'; font-weight: 700; font-size: 15px; color: var(--text); }
+  .section-header span { font-size: 12px; color: var(--red); font-weight: 700; cursor: pointer; }
+  .urgent-banner { margin: 0 20px 16px; background: var(--dark-navy); border-radius: var(--radius); padding: 18px; color: #fff; }
+  .urgent-banner .urg-label { font-size: 11px; font-weight: 700; color: #FF5252; margin-bottom: 6px; }
+  .urgent-banner h4 { font-family: 'Poppins'; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .urgent-banner p { font-size: 12px; opacity: 0.8; margin-bottom: 12px; }
+  .btn-share { background: var(--red); color: #fff; border: none; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .center-item { background: #fff; margin: 0 20px 12px; border-radius: var(--radius-sm); padding: 14px 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); cursor: pointer; }
+  .center-item .center-icon { font-size: 20px; color: var(--red); }
+  .center-item .center-info h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+  .center-item .center-info p { font-size: 11px; color: var(--grey3); }
+  .center-item .center-arrow { margin-left: auto; color: var(--grey3); }
+
+  /* ===== DONOR DONATE PAGE ===== */
+  #donate-page { background: #fff; }
+  .donate-hero { background: var(--grey); padding: 20px; }
+  .donate-hero h2 { font-family: 'Poppins'; font-weight: 700; font-size: 20px; color: var(--text); margin-bottom: 6px; }
+  .donate-hero p { font-size: 13px; color: var(--text2); line-height: 1.5; }
+  .donate-type-card { margin: 0 20px 16px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md); cursor: pointer; }
+  .donate-type-img { width: 100%; height: 140px; object-fit: cover; background: var(--grey2); }
+  .donate-type-body { padding: 16px; background: #fff; }
+  .badge-popular { background: var(--red); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
+  .donate-type-body h3 { font-family: 'Poppins'; font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  .donate-type-body .freq { font-size: 12px; color: var(--red); display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+  .donate-type-body .desc { font-size: 13px; color: var(--text2); line-height: 1.4; margin-bottom: 12px; }
+  .criteria-box { background: var(--grey); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 12px; }
+  .criteria-box .criteria-label { font-size: 11px; font-weight: 800; color: var(--text2); margin-bottom: 6px; }
+  .criteria-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); margin-bottom: 3px; }
+  .criteria-row span { font-size: 14px; }
+  .btn-find { background: var(--red); color: #fff; border: none; padding: 12px 20px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .btn-find-dark { background: var(--dark-navy); color: #fff; border: none; padding: 12px 20px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+
+  /* ===== MAP ===== */
+  #map-page {}
+  .map-view { width: 100%; height: 260px; background: #e0e0e0; position: relative; overflow: hidden; }
+  .map-placeholder { width: 100%; height: 100%; object-fit: cover; background: #D0E8F0; display: flex; align-items: center; justify-content: center; font-size: 40px; color: var(--grey3); }
+  .map-search { position: absolute; top: 14px; left: 14px; right: 14px; background: #fff; border-radius: var(--radius-sm); padding: 10px 14px; display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow-md); }
+  .map-search input { border: none; outline: none; font-size: 13px; flex: 1; font-family: 'Nunito'; color: var(--text); background: transparent; }
+  .center-card { background: #fff; margin: 0 20px 14px; padding: 16px; border-radius: var(--radius); box-shadow: var(--shadow); cursor: pointer; }
+  .center-card .cc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+  .center-card h4 { font-family: 'Poppins'; font-weight: 700; font-size: 15px; color: var(--text); }
+  .badge-open { background: #E8F5E9; color: var(--green); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; }
+  .badge-closed { background: #FFEBEE; color: var(--red); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; }
+  .center-card .address { font-size: 12px; color: var(--grey3); margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }
+  .center-card .types { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+  .center-card .horaires { font-size: 12px; color: var(--text2); }
+  .center-card .cc-actions { display: flex; gap: 10px; margin-top: 14px; }
+  .btn-rdv { flex: 1; background: var(--red); color: #fff; border: none; padding: 11px; border-radius: var(--radius-sm); font-weight: 700; font-size: 13px; cursor: pointer; }
+  .btn-dir { width: 40px; height: 40px; background: var(--dark-navy); color: #fff; border: none; border-radius: var(--radius-sm); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .dist-tag { font-size: 12px; color: var(--grey3); font-weight: 700; }
+
+  /* ===== HISTORY ===== */
+  #history-page { background: var(--grey); }
+  .tab-bar { display: flex; background: #fff; padding: 0 20px; border-bottom: 1px solid var(--grey2); position: sticky; top: 0; z-index: 5; }
+  .tab-btn { flex: 1; padding: 14px 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--grey3); cursor: pointer; border-bottom: 3px solid transparent; }
+  .tab-btn.active { color: var(--red); border-bottom-color: var(--red); }
+  .history-item { background: #fff; margin: 0 20px 12px; border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); cursor: pointer; }
+  .hi-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .hi-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .hi-icon.sang { background: #FFEBEE; }
+  .hi-icon.plasma { background: #E3F2FD; }
+  .hi-icon.plaquettes { background: #F3E5F5; }
+  .hi-info h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+  .hi-info p { font-size: 12px; color: var(--grey3); }
+  .hi-badge { margin-left: auto; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+  .hi-badge.traite { background: #E8F5E9; color: var(--green); }
+  .hi-badge.refuse { background: #FFEBEE; color: var(--red); }
+  .hi-badge.attente { background: #FFF8E1; color: var(--orange); }
+  .btn-details { background: var(--dark-navy); color: #fff; border: none; padding: 9px 16px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; cursor: pointer; }
+  .cert-item { background: #fff; margin: 12px 20px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .cert-top { padding: 14px 16px 0; }
+  .cert-type-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 6px; }
+  .cert-type-badge.sang { background: #FFEBEE; color: var(--red); }
+  .cert-type-badge.plasma { background: #E3F2FD; color: var(--blue); }
+  .cert-type-badge.plaquettes { background: #FFF8E1; color: var(--orange); }
+  .cert-img { width: 100%; height: 80px; object-fit: cover; background: var(--grey2); margin: 10px 0; }
+  .cert-info { padding: 0 16px; }
+  .cert-info h4 { font-family: 'Poppins'; font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 2px; }
+  .cert-info p { font-size: 12px; color: var(--grey3); margin-bottom: 10px; }
+  .btn-pdf { width: calc(100% - 32px); margin: 0 16px 16px; background: var(--red); color: #fff; border: none; padding: 11px; border-radius: var(--radius-sm); font-weight: 700; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+  /* ===== PROFILE ===== */
+  #profile-page { background: var(--grey); }
+  .profile-header-card { background: #fff; padding: 56px 20px 20px; text-align: center; margin-bottom: 4px; }
+  .profile-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--grey2); border: 3px solid var(--red); margin: 0 auto 8px; display: block; }
+  .profile-name { font-family: 'Poppins'; font-weight: 700; font-size: 18px; color: var(--text); margin-bottom: 2px; }
+  .profile-badge { background: var(--red); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 4px; }
+  .profile-since { font-size: 12px; color: var(--grey3); }
+  .profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #fff; padding: 16px 20px; margin-bottom: 4px; }
+  .pstat { text-align: center; }
+  .pstat .val { font-family: 'Poppins'; font-weight: 800; font-size: 24px; color: var(--red); }
+  .pstat .lbl { font-size: 11px; color: var(--grey3); text-transform: uppercase; font-weight: 700; }
+  .qr-card { background: #fff; margin: 12px 20px; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); text-align: center; }
+  .qr-card h4 { font-family: 'Poppins'; font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+  .qr-code { width: 120px; height: 120px; background: var(--grey2); border-radius: 12px; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 40px; border: 2px solid var(--grey2); }
+  .qr-sub { font-size: 11px; color: var(--grey3); margin-top: 8px; }
+  .profile-menu-section { background: #fff; margin: 12px 0; }
+  .menu-item { display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; border-bottom: 1px solid var(--grey2); }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item .mi-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .menu-item .mi-icon.red { background: #FFEBEE; color: var(--red); }
+  .menu-item .mi-icon.blue { background: #E3F2FD; color: var(--blue); }
+  .menu-item .mi-text h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+  .menu-item .mi-text p { font-size: 12px; color: var(--grey3); }
+  .menu-item .mi-arrow { margin-left: auto; color: var(--grey3); font-size: 14px; }
+  .btn-logout { width: calc(100% - 40px); margin: 0 20px 30px; background: #FFEBEE; color: var(--red); border: none; padding: 14px; border-radius: var(--radius-sm); font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+  /* ===== NOTIFICATIONS ===== */
+  #notif-page { background: var(--grey); }
+  .notif-tabs { display: flex; background: #fff; padding: 0 20px; border-bottom: 1px solid var(--grey2); gap: 0; overflow-x: auto; }
+  .notif-tab { padding: 12px 14px; font-size: 12px; font-weight: 700; color: var(--grey3); cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; }
+  .notif-tab.active { color: var(--red); border-bottom-color: var(--red); }
+  .notif-date-header { padding: 14px 20px 6px; font-size: 11px; font-weight: 800; color: var(--grey3); text-transform: uppercase; letter-spacing: 0.5px; }
+  .notif-item { background: #fff; margin: 0 20px 8px; border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+  .notif-item.urgent { background: #FFF5F5; border: 1px solid #FFCDD2; }
+  .ni-row { display: flex; align-items: flex-start; gap: 12px; }
+  .ni-icon-wrap { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .ni-icon-wrap.urg { background: #FFEBEE; color: var(--red); }
+  .ni-icon-wrap.cal { background: #E3F2FD; color: var(--blue); }
+  .ni-icon-wrap.ok { background: #E8F5E9; color: var(--green); }
+  .ni-icon-wrap.badge { background: #FFF8E1; color: var(--yellow); }
+  .ni-icon-wrap.alert { background: #FFF3E0; color: var(--orange); }
+  .ni-content h4 { font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+  .ni-content p { font-size: 12px; color: var(--text2); line-height: 1.4; margin-bottom: 8px; }
+  .ni-time { font-size: 10px; color: var(--grey3); margin-left: auto; white-space: nowrap; }
+  .badge-now { background: var(--red); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+  .btn-jr { background: var(--red); color: #fff; border: none; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+  /* ===== ADMIN HOME ===== */
+  #admin-home { background: var(--grey); }
+  .admin-header { background: #fff; padding: 56px 20px 16px; display: flex; align-items: center; justify-content: space-between; }
+  .admin-logo span { font-family: 'Poppins'; font-weight: 800; font-size: 18px; color: var(--red); }
+  .urgent-call-btn { background: var(--red); color: #fff; border: none; padding: 14px 20px; border-radius: var(--radius); font-family: 'Poppins'; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 40px); margin: 12px 20px; }
+  .stocks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 20px 16px; }
+  .stock-mini { background: #fff; border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+  .stock-mini .sm-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .stock-mini .sm-blood { font-family: 'Poppins'; font-weight: 800; font-size: 20px; color: var(--text); }
+  .stock-mini .sm-change { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+  .sm-change.up { background: #E8F5E9; color: var(--green); }
+  .sm-change.down { background: #FFEBEE; color: var(--red); }
+  .stock-mini .sm-pct { font-family: 'Poppins'; font-weight: 800; font-size: 22px; margin-bottom: 4px; }
+  .stock-mini .sm-level { font-size: 11px; color: var(--grey3); }
+  .rdv-today { background: #fff; margin: 0 20px 16px; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .rdv-today .rdv-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .rdv-today .rdv-header h3 { font-family: 'Poppins'; font-weight: 700; font-size: 15px; }
+  .rdv-today .rdv-header span { font-size: 12px; color: var(--grey3); }
+  .rdv-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--grey2); }
+  .rdv-row:last-child { border-bottom: none; }
+  .rdv-avatar-sm { width: 36px; height: 36px; border-radius: 50%; background: var(--dark-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .rdv-info h4 { font-size: 13px; font-weight: 700; color: var(--text); }
+  .rdv-info p { font-size: 11px; color: var(--grey3); }
+  .rdv-status { margin-left: auto; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; }
+  .rdv-status.arrive { background: #E8F5E9; color: var(--green); }
+  .rdv-status.attente { background: #FFF8E1; color: var(--orange); }
+  .rdv-status.confirme { background: #E3F2FD; color: var(--blue); }
+
+  /* ===== DONORS LIST ===== */
+  #donors-page { background: var(--grey); }
+  .search-bar { background: #fff; padding: 12px 20px; }
+  .search-input-wrap { background: var(--grey); border-radius: var(--radius-sm); padding: 10px 14px; display: flex; align-items: center; gap: 8px; }
+  .search-input-wrap input { border: none; background: transparent; outline: none; font-size: 13px; flex: 1; font-family: 'Nunito'; color: var(--text); }
+  .filter-chips { display: flex; gap: 8px; padding: 12px 20px; overflow-x: auto; background: #fff; scrollbar-width: none; }
+  .filter-chips::-webkit-scrollbar { display: none; }
+  .chip { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; border: 1.5px solid transparent; }
+  .chip.active { background: var(--red); color: #fff; }
+  .chip.outline { background: #fff; border-color: var(--grey2); color: var(--text2); }
+  .chip.urgent { background: var(--red-light); color: var(--red); border-color: var(--red); }
+  .donor-item { background: #fff; margin: 0 20px 12px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .di-top { display: flex; align-items: center; gap: 12px; padding: 14px 16px 10px; }
+  .di-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--grey2); flex-shrink: 0; }
+  .di-info h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+  .di-info p { font-size: 12px; color: var(--grey3); }
+  .di-blood { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+  .btn-voir { width: calc(100% - 32px); margin: 0 16px 14px; background: var(--dark-navy); color: #fff; border: none; padding: 10px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+  /* ===== AGENDA ===== */
+  #agenda-page { background: var(--grey); }
+  .calendar-card { background: #fff; margin: 12px 20px; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .cal-header h3 { font-family: 'Poppins'; font-weight: 700; font-size: 16px; }
+  .cal-nav { width: 28px; height: 28px; background: var(--grey); border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .cal-days-header { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; margin-bottom: 8px; }
+  .cal-days-header span { font-size: 11px; font-weight: 700; color: var(--grey3); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text); }
+  .cal-day.today { background: var(--red); color: #fff; }
+  .cal-day.has-rdv::after { content: ''; display: block; width: 4px; height: 4px; background: var(--red); border-radius: 50%; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); }
+  .cal-day.other-month { color: var(--grey3); }
+  .rdv-filter-tabs { display: flex; gap: 8px; padding: 0 20px 12px; overflow-x: auto; scrollbar-width: none; }
+  .rdv-filter-tabs::-webkit-scrollbar { display: none; }
+  .rdv-list-item { background: #fff; margin: 0 20px 10px; border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px; }
+  .rli-time { min-width: 44px; text-align: center; }
+  .rli-time .hour { font-family: 'Poppins'; font-weight: 700; font-size: 14px; color: var(--text); }
+  .rli-time .min { font-size: 11px; color: var(--grey3); }
+  .rli-divider { width: 3px; height: 48px; border-radius: 2px; flex-shrink: 0; }
+  .rli-info h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+  .rli-info p { font-size: 11px; color: var(--grey3); }
+  .rli-status { margin-left: auto; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .rli-status.arrive { background: #FFEBEE; color: var(--red); }
+  .rli-status.confirme { background: #E3F2FD; color: var(--blue); }
+  .rli-status.termine { background: #E8F5E9; color: var(--green); }
+  .rli-more { width: 28px; height: 28px; background: var(--grey); border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--text2); }
+
+  /* ===== SCANNER ===== */
+  #scanner-page { background: var(--dark); }
+  .scanner-topbar { display: flex; align-items: center; justify-content: space-between; padding: 56px 20px 20px; }
+  .scanner-topbar .topbar-title { color: #fff; }
+  .scanner-area { width: 260px; height: 260px; margin: 30px auto; position: relative; }
+  .scanner-area::before, .scanner-area::after { content: ''; position: absolute; width: 40px; height: 40px; border: 3px solid var(--red); }
+  .scanner-area::before { top: 0; left: 0; border-right: none; border-bottom: none; border-radius: 4px 0 0 0; }
+  .scanner-area::after { top: 0; right: 0; border-left: none; border-bottom: none; border-radius: 0 4px 0 0; }
+  .scanner-inner { position: relative; }
+  .scanner-inner::before, .scanner-inner::after { content: ''; position: absolute; width: 40px; height: 40px; border: 3px solid var(--red); }
+  .scanner-inner::before { bottom: 0; left: 0; border-right: none; border-top: none; border-radius: 0 0 0 4px; }
+  .scanner-inner::after { bottom: 0; right: 0; border-left: none; border-top: none; border-radius: 0 0 4px 0; }
+  .scanner-cam { width: 100%; height: 100%; background: #2a2a3e; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #444; font-size: 48px; }
+  .scan-line { width: 100%; height: 2px; background: var(--red); opacity: 0.8; animation: scanMove 2s ease-in-out infinite; position: absolute; left: 0; }
+  @keyframes scanMove { 0% { top: 0; } 50% { top: calc(100% - 2px); } 100% { top: 0; } }
+  .scanner-actions { display: flex; justify-content: center; gap: 30px; margin: 20px 0; }
+  .scan-action-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+  .scan-action-btn .sab-icon { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .sab-icon.grey { background: #2a2a3e; color: #fff; }
+  .sab-icon.red { background: var(--red); color: #fff; }
+  .sab-icon.dark { background: #2a2a3e; color: #fff; }
+  .scan-action-btn span { font-size: 11px; color: #aaa; }
+  .scanner-hint { background: rgba(255,255,255,0.08); margin: 0 20px; border-radius: var(--radius-sm); padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+  .scanner-hint p { font-size: 12px; color: #aaa; line-height: 1.4; }
+
+  /* ===== SCAN RESULT ===== */
+  #scan-result { background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
+  .scan-modal { background: #fff; border-radius: var(--radius) var(--radius) 0 0; padding: 24px 20px; margin-top: auto; }
+  .scan-modal-top { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+  .modal-close { background: var(--grey); border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+  .scan-success-icon { width: 64px; height: 64px; background: #E8F5E9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-size: 28px; color: var(--green); }
+  .scan-modal h3 { font-family: 'Poppins'; font-weight: 700; font-size: 20px; color: var(--text); text-align: center; margin-bottom: 6px; }
+  .scan-modal .scan-sub { font-size: 13px; color: var(--grey3); text-align: center; margin-bottom: 20px; }
+  .scan-donor-card { background: var(--grey); border-radius: var(--radius-sm); padding: 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .scan-donor-card img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; background: var(--grey2); }
+  .scan-donor-card .sdc-info h4 { font-size: 15px; font-weight: 700; color: var(--text); }
+  .scan-donor-card .sdc-info p { font-size: 12px; color: var(--grey3); }
+  .scan-donor-card .blood-tag { margin-left: auto; background: var(--red); color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+  .scan-detail-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--grey2); }
+  .scan-detail-row:last-child { border-bottom: none; }
+  .scan-detail-row .sdk { font-size: 12px; color: var(--grey3); }
+  .scan-detail-row .sdv { font-size: 12px; font-weight: 700; color: var(--text); }
+  .sdv.green { color: var(--green); }
+  .scan-modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .btn-valider { background: var(--red); color: #fff; border: none; padding: 14px; border-radius: var(--radius-sm); font-weight: 700; font-size: 14px; cursor: pointer; width: 100%; }
+  .btn-dossier { background: #fff; color: var(--text); border: 1.5px solid var(--grey2); padding: 12px; border-radius: var(--radius-sm); font-weight: 700; font-size: 14px; cursor: pointer; width: 100%; }
+
+  /* ===== STOCKS ===== */
+  #stocks-page { background: var(--grey); }
+  .stocks-header-card { background: var(--dark-navy); margin: 12px 20px; border-radius: var(--radius); padding: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .stocks-header-card .sh-left h3 { font-family: 'Poppins'; font-weight: 700; font-size: 14px; color: #fff; margin-bottom: 4px; }
+  .stocks-header-card .sh-left p { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .btn-update { background: rgba(255,255,255,0.15); color: #fff; border: none; padding: 8px 14px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .stock-legend { display: flex; gap: 16px; padding: 0 20px 12px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text2); font-weight: 700; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .legend-dot.green { background: var(--green); }
+  .legend-dot.orange { background: var(--orange); }
+  .legend-dot.red { background: var(--red); }
+  .blood-stock-item { background: #fff; margin: 0 20px 10px; border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .bsi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .bsi-blood { display: flex; align-items: center; gap: 8px; }
+  .bsi-blood .blood-type { font-family: 'Poppins'; font-weight: 800; font-size: 22px; color: var(--text); }
+  .bsi-blood .blood-rh { font-size: 12px; color: var(--grey3); }
+  .bsi-status { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+  .bsi-status.optimal { background: #E8F5E9; color: var(--green); }
+  .bsi-status.critique { background: #FFEBEE; color: var(--red); }
+  .bsi-status.alerte { background: #FFF3E0; color: var(--orange); }
+  .bsi-nums { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .bsi-nums .current { font-size: 13px; font-weight: 700; color: var(--text); }
+  .bsi-nums .target { font-size: 12px; color: var(--grey3); }
+  .bsi-pct { font-size: 11px; color: var(--grey3); margin-top: 4px; }
+  .weekly-recap { background: var(--dark-navy); margin: 12px 20px; border-radius: var(--radius); padding: 16px; color: #fff; }
+  .weekly-recap h3 { font-family: 'Poppins'; font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+  .weekly-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .weekly-row:last-child { border-bottom: none; }
+  .weekly-row .wr-label { font-size: 13px; color: rgba(255,255,255,0.7); }
+  .weekly-row .wr-val { font-size: 13px; font-weight: 700; }
+  .wr-val.green { color: #69F0AE; }
+  .wr-val.red { color: #FF5252; }
+
+  /* ===== URGENCY ===== */
+  #urgency-page { background: var(--grey); }
+  .urgency-form { padding: 16px 20px; }
+  .urgency-section { margin-bottom: 20px; }
+  .urgency-section h3 { font-size: 13px; font-weight: 800; color: var(--text2); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .blood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .blood-chip { padding: 10px; border: 2px solid var(--grey2); border-radius: var(--radius-sm); text-align: center; font-weight: 800; font-size: 14px; cursor: pointer; transition: all 0.2s; }
+  .blood-chip.selected { border-color: var(--red); background: var(--red-light); color: var(--red); }
+  .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .level-chip { padding: 10px; border: 2px solid var(--grey2); border-radius: var(--radius-sm); text-align: center; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .level-chip.selected.modere { border-color: var(--orange); background: #FFF3E0; color: var(--orange); }
+  .level-chip.selected.urgent { border-color: var(--red); background: var(--red-light); color: var(--red); }
+  .level-chip.selected.critique { border-color: var(--red-dark); background: #FFCDD2; color: var(--red-dark); }
+  .range-row { display: flex; align-items: center; gap: 12px; }
+  .range-input { flex: 1; accent-color: var(--red); }
+  .range-val { font-family: 'Poppins'; font-weight: 700; font-size: 15px; color: var(--text); min-width: 40px; text-align: right; }
+  .message-input { width: 100%; border: 1.5px solid var(--grey2); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 13px; font-family: 'Nunito'; color: var(--text); resize: none; outline: none; background: var(--grey); min-height: 80px; }
+  .message-input:focus { border-color: var(--red); background: #fff; }
+  .btn-diffuse { width: 100%; background: var(--red); color: #fff; border: none; padding: 15px; border-radius: var(--radius-sm); font-family: 'Poppins'; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .urgency-note { text-align: center; font-size: 11px; color: var(--grey3); margin-top: 10px; padding-bottom: 20px; }
+
+  /* ===== URGENT DETAIL ===== */
+  #urgent-detail { background: var(--grey); }
+  .urgent-hero-img { width: 100%; height: 200px; object-fit: cover; background: var(--grey2); position: relative; }
+  .urgent-badge { position: absolute; top: 16px; left: 16px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+  .urgent-body { background: #fff; padding: 20px; }
+  .urgent-blood-title { font-family: 'Poppins'; font-weight: 800; font-size: 22px; color: var(--red); margin-bottom: 6px; }
+  .urgent-hospital { font-size: 13px; color: var(--grey3); display: flex; align-items: center; gap: 4px; margin-bottom: 12px; }
+  .urgent-desc { font-size: 14px; color: var(--text2); line-height: 1.6; margin-bottom: 16px; }
+  .localisation-section h4 { font-family: 'Poppins'; font-weight: 700; font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .mini-map { width: 100%; height: 140px; background: var(--grey2); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 30px; color: var(--grey3); margin-bottom: 12px; }
+  .btn-rdv-now { width: 100%; background: var(--red); color: #fff; border: none; padding: 15px; border-radius: var(--radius-sm); font-family: 'Poppins'; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 4px; }
+  .time-left { text-align: center; font-size: 12px; color: var(--grey3); padding: 8px 0; }
+
+  /* ===== DON DETAIL ===== */
+  #don-detail { background: var(--grey); }
+  .don-success-header { background: #fff; padding: 30px 20px 20px; text-align: center; }
+  .don-ok-icon { width: 52px; height: 52px; background: #E8F5E9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 22px; color: var(--green); }
+  .don-status-badge { background: #E8F5E9; color: var(--green); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
+  .don-success-header h2 { font-family: 'Poppins'; font-weight: 700; font-size: 18px; color: var(--text); line-height: 1.3; }
+  .don-success-header p { font-size: 13px; color: var(--text2); margin-top: 4px; }
+  .don-info-section { background: #fff; margin: 12px 20px; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .dis-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .dis-header h3 { font-size: 13px; font-weight: 800; color: var(--text2); display: flex; align-items: center; gap: 6px; }
+  .dis-header .dis-badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+  .dis-badge.optimal { background: #E8F5E9; color: var(--green); }
+  .detail-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--grey2); }
+  .detail-row:last-child { border-bottom: none; }
+  .dr-key { font-size: 12px; color: var(--text2); }
+  .dr-val { font-size: 12px; font-weight: 700; color: var(--text); }
+  .dr-val.red { color: var(--red); display: flex; align-items: center; gap: 4px; }
+  .health-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .health-metric { background: var(--grey); border-radius: var(--radius-sm); padding: 12px; text-align: center; }
+  .health-metric .hm-label { font-size: 11px; color: var(--grey3); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+  .health-metric .hm-val { font-family: 'Poppins'; font-weight: 700; font-size: 20px; color: var(--text); }
+  .health-metric .hm-unit { font-size: 11px; color: var(--grey3); }
+  .all-normal-note { background: #E8F5E9; border-radius: var(--radius-sm); padding: 10px 14px; display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--green); font-weight: 700; }
+  .btn-share-action { width: 100%; background: #fff; border: 1.5px solid var(--grey2); color: var(--text); padding: 13px; border-radius: var(--radius-sm); font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 6px; }
+  .share-sub { text-align: center; font-size: 11px; color: var(--grey3); padding-bottom: 20px; }
+
+  /* ===== SETTINGS ===== */
+  #settings-page { background: var(--grey); }
+  .settings-section-title { padding: 16px 20px 6px; font-size: 11px; font-weight: 800; color: var(--grey3); text-transform: uppercase; letter-spacing: 0.5px; }
+  .settings-group { background: #fff; margin: 0 0 4px; }
+  .settings-item { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--grey2); }
+  .settings-item:last-child { border-bottom: none; }
+  .si-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .si-icon.red { background: #FFEBEE; color: var(--red); }
+  .si-icon.blue { background: #E3F2FD; color: var(--blue); }
+  .si-icon.orange { background: #FFF3E0; color: var(--orange); }
+  .si-icon.green { background: #E8F5E9; color: var(--green); }
+  .si-icon.purple { background: #F3E5F5; color: var(--purple); }
+  .si-icon.grey { background: var(--grey); color: var(--grey3); }
+  .si-content h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+  .si-content p { font-size: 12px; color: var(--grey3); }
+  .si-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .si-arrow { color: var(--grey3); font-size: 14px; }
+  .toggle { width: 44px; height: 24px; background: var(--red); border-radius: 12px; position: relative; cursor: pointer; }
+  .toggle-dot { width: 20px; height: 20px; background: #fff; border-radius: 50%; position: absolute; top: 2px; right: 2px; transition: right 0.2s; }
+  .toggle.off { background: var(--grey2); }
+  .toggle.off .toggle-dot { right: calc(100% - 22px); }
+  .version-text { text-align: center; font-size: 12px; color: var(--grey3); padding: 12px 0 24px; }
+
+  /* ===== HEALTH PROFILE ===== */
+  #health-profile { background: var(--grey); }
+  .hp-card { background: #fff; margin: 12px 20px; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+
+  /* ===== NEW DON MODAL ===== */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; display: flex; flex-direction: column; justify-content: flex-end; }
+  .modal-sheet { background: #fff; border-radius: var(--radius) var(--radius) 0 0; padding: 20px 20px 40px; }
+  .modal-drag { width: 40px; height: 4px; background: var(--grey2); border-radius: 2px; margin: 0 auto 20px; }
+  .modal-sheet h2 { font-family: 'Poppins'; font-weight: 700; font-size: 20px; color: var(--text); margin-bottom: 20px; }
+  .don-type-item { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--radius); margin-bottom: 10px; cursor: pointer; border: 1.5px solid var(--grey2); }
+  .dti-icon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .dti-icon.red { background: #FFEBEE; color: var(--red); }
+  .dti-icon.blue { background: #E3F2FD; color: var(--blue); }
+  .dti-icon.purple { background: #F3E5F5; color: var(--purple); }
+  .dti-content h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .dti-content p { font-size: 12px; color: var(--text2); line-height: 1.4; }
+  .dti-arrow { margin-left: auto; color: var(--grey3); font-size: 16px; }
+  .btn-prendre-rdv { width: 100%; background: var(--red); color: #fff; border: none; padding: 14px; border-radius: var(--radius-sm); font-family: 'Poppins'; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+  /* MISC */
+  .mt-8 { margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+  .pb-100 { padding-bottom: 100px; }
+  .pb-20 { padding-bottom: 20px; }
+  .text-center { text-align: center; }
+  .relative { position: relative; }
+  .full-img { width: 100%; }
+  .icon { display: inline-flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="phone">
+
+<!-- ===== SPLASH SCREEN ===== -->
+<div class="screen active" id="splash">
+  <div class="splash-logo">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+      <circle cx="40" cy="40" r="40" fill="#FFEBEE"/>
+      <path d="M40 18 C40 18 22 32 22 46 C22 56 30 64 40 64 C50 64 58 56 58 46 C58 32 40 18 40 18Z" fill="#E53935"/>
+      <path d="M32 46 L40 38 L48 46" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M40 38 L40 54" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-text">HEMOLINK</div>
+  </div>
+  <div style="width:200px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+      <span style="font-size:12px;color:var(--grey3)">INITIALISATION</span>
+      <span style="font-size:12px;color:var(--red);font-weight:700">35%</span>
+    </div>
+    <div class="splash-progress-bar">
+      <div class="splash-fill"></div>
+    </div>
+  </div>
+  <div class="splash-text">Préparation de votre expérience...</div>
+</div>
+
+<!-- ===== ONBOARDING ===== -->
+<div class="screen" id="onboarding">
+  <div class="onboard-inner">
+    <div class="onboard-logo">
+      <svg width="36" height="36" viewBox="0 0 80 80" fill="none">
+        <path d="M40 8 C40 8 16 26 16 46 C16 59 27 68 40 68 C53 68 64 59 64 46 C64 26 40 8 40 8Z" fill="#E53935"/>
+        <path d="M30 46 L40 36 L50 46" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M40 36 L40 56" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>HEMOLINK</span>
+    </div>
+    <h1 class="onboard-title">Bienvenue</h1>
+    <p class="onboard-sub">Configurez votre application pour une expérience personnalisée.</p>
+    <p class="profile-label">Quel est votre profil ?</p>
+    <div class="card-choice red" onclick="showScreen('register-donor')">
+      <div class="choice-icon"><i class="fas fa-user"></i></div>
+      <div class="choice-title">Je suis un Donneur</div>
+      <div class="choice-desc">Trouvez des centres, prenez rendez-vous et sauvez des vies.</div>
+      <button class="choice-btn">Commencer →</button>
+    </div>
+    <div class="card-choice dark" onclick="showScreen('login')">
+      <div class="choice-icon"><i class="fas fa-hospital"></i></div>
+      <div class="choice-title">Centre de Santé</div>
+      <div class="choice-desc">Gérez vos stocks de sang et vos rendez-vous de dons.</div>
+      <button class="choice-btn">Se connecter →</button>
+    </div>
+    <div class="onboard-footer">
+      <div class="avatar-group">
+        <img src="YOUR_AVATAR_1" alt="">
+        <img src="YOUR_AVATAR_2" alt="">
+        <img src="YOUR_AVATAR_3" alt="">
+      </div>
+      Rejoignez plus de 10 000 utilisateurs qui contribuent au réseau Hemolink chaque jour.
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIN ===== -->
+<div class="screen" id="login">
+  <div class="auth-header">
+    <button class="auth-back" onclick="showScreen('onboarding')"><i class="fas fa-arrow-left"></i></button>
+    <div class="auth-logo-wrap">
+      <svg width="50" height="50" viewBox="0 0 80 80" fill="none">
+        <path d="M40 8 C40 8 16 26 16 46 C16 59 27 68 40 68 C53 68 64 59 64 46 C64 26 40 8 40 8Z" fill="#E53935"/>
+        <path d="M30 46 L40 36 L50 46" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M40 36 L40 56" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>HEMOLINK</span>
+    </div>
+  </div>
+  <div class="auth-form">
+    <div class="form-field">
+      <label>Email</label>
+      <div class="input-wrap">
+        <i class="fas fa-envelope"></i>
+        <input type="email" placeholder="exemple@mail.com">
+      </div>
+    </div>
+    <div class="form-field">
+      <label>Mot de passe</label>
+      <div class="input-wrap">
+        <i class="fas fa-lock"></i>
+        <input type="password" placeholder="••••••••">
+        <button class="eye-btn"><i class="fas fa-eye"></i></button>
+      </div>
+    </div>
+    <div class="forgot">Mot de passe oublié ?</div>
+    <button class="btn-primary" onclick="showScreen('admin-home')">Se connecter</button>
+    <!-- <div style="background:var(--grey);border-radius:var(--radius);overflow:hidden;margin-top:20px;height:100px;display:flex;align-items:center;justify-content:center;color:var(--grey3)">
+      <i class="fas fa-camera"></i> Image de connexion
+    </div> -->
+    <div class="auth-switch">Pas encore de compte ? <span onclick="showScreen('register-donor')">S'inscrire</span></div>
+  </div>
+</div>
+
+<!-- ===== REGISTER DONOR ===== -->
+<div class="screen" id="register-donor">
+  <div class="auth-header">
+    <button class="auth-back" onclick="showScreen('onboarding')">←</button>
+    <div class="auth-logo-wrap">
+      <svg width="50" height="50" viewBox="0 0 80 80" fill="none">
+        <path d="M40 8 C40 8 16 26 16 46 C16 59 27 68 40 68 C53 68 64 59 64 46 C64 26 40 8 40 8Z" fill="#E53935"/>
+        <path d="M30 46 L40 36 L50 46" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M40 36 L40 56" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>HEMOLINK</span>
+    </div>
+    <p class="auth-subtitle">Rejoignez notre communauté et sauvez<br>des vies dès aujourd'hui.</p>
+  </div>
+  <div class="auth-form">
+    <div class="form-field">
+      <label>Nom complet</label>
+      <div class="input-wrap"><i class="fas fa-user"></i><input type="text" placeholder="Jean Dupont"></div>
+    </div>
+    <div class="form-field">
+      <label>Email</label>
+      <div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" placeholder="exemple@mail.com"></div>
+    </div>
+    <div class="form-field">
+      <label>Mot de passe</label>
+      <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" placeholder="••••••••"><button class="eye-btn"><i class="fas fa-eye"></i></button></div>
+    </div>
+    <div class="form-field">
+      <label>Confirmation du mot de passe</label>
+      <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" placeholder="••••••••"><button class="eye-btn"><i class="fas fa-eye"></i></button></div>
+    </div>
+    <button class="btn-primary" onclick="showScreen('donor-home')">Créer mon compte</button>
+    <div class="auth-switch">Déjà inscrit ? <span onclick="showScreen('login')">Se connecter</span></div>
+  </div>
+</div>
+
+<!-- ===== REGISTER CENTER ===== -->
+<div class="screen" id="register-center">
+  <div class="auth-header">
+    <button class="auth-back" onclick="showScreen('onboarding')">←</button>
+    <div class="auth-logo-wrap">
+      <svg width="50" height="50" viewBox="0 0 80 80" fill="none">
+        <path d="M40 8 C40 8 16 26 16 46 C16 59 27 68 40 68 C53 68 64 59 64 46 C64 26 40 8 40 8Z" fill="#E53935"/>
+        <path d="M30 46 L40 36 L50 46" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M40 36 L40 56" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>HEMOLINK</span>
+    </div>
+    <p class="auth-subtitle">Enregistrez votre établissement de santé pour<br>commencer à gérer vos stocks de sang.</p>
+  </div>
+  <div class="auth-form">
+    <div class="form-field">
+      <label>Nom de l'établissement</label>
+      <div class="input-wrap"><i class="fas fa-hospital"></i><input type="text" placeholder="Ex: Centre Hospitalier Régional"></div>
+    </div>
+    <div class="form-field">
+      <label>Email professionnel</label>
+      <div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" placeholder="contact@etablissement.fr"></div>
+    </div>
+    <div class="form-field">
+      <label>Numéro de Licence Médicale</label>
+      <div class="input-wrap"><i class="fas fa-sign-out-alt"></i><input type="text" placeholder="LIC-XXXX-XXXX"></div>
+    </div>
+    <div class="form-field">
+      <label>Mot de passe</label>
+      <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" placeholder="••••••••"></div>
+    </div>
+    <div class="form-field">
+      <label>Confirmation</label>
+      <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" placeholder="••••••••"></div>
+    </div>
+    <button class="btn-primary" onclick="showScreen('admin-home')">Enregistrer le centre</button>
+    <div class="auth-switch">Vous avez déjà un compte ? <span onclick="showScreen('login')">Se connecter</span></div>
+  </div>
+</div>
+
+<!-- ===== DONOR HOME ===== -->
+<div class="screen pb-100" id="donor-home">
+  <div class="donor-header">
+    <div class="donor-header-top">
+      <div class="donor-logo">
+        <svg width="28" height="28" viewBox="0 0 80 80" fill="none">
+          <path d="M40 8 C40 8 16 26 16 46 C16 59 27 68 40 68 C53 68 64 59 64 46 C64 26 40 8 40 8Z" fill="#E53935"/>
+          <path d="M30 46 L40 36 L50 46" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M40 36 L40 56" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span>HEMOLINK</span>
+      </div>
+      <div class="topbar-bell" onclick="showScreen('notif-page')"><i class="fas fa-bell"></i><div class="bell-dot"></div></div>
+    </div>
+    <div class="donor-profile">
+      <div class="donor-avatar" style="background:var(--grey2);display:flex;align-items:center;justify-content:center;font-size:22px"></div>
+      <div class="donor-info">
+        <h2>Bonjour, Anne</h2>
+        <p>Donneur régulier • Lyon &nbsp;<span><i class="fas fa-clock-o"></i> Dernier don il y a 3 mois</span></p>
+      </div>
+    </div>
+    <div class="next-don-card">
+      <div class="next-don-label">Prochain don possible</div>
+      <div class="next-don-status">Bientôt prêt !</div>
+      <div class="progress-bar"><div class="progress-fill red" style="width:85%"></div></div>
+      <div class="progress-text"><i class="fas fa-calendar"></i> Éligible dans 12 jours &nbsp; <strong>85%</strong></div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val">12</div>
+      <div class="stat-sub">+3</div>
+      <div class="stat-label">Vies sauvées</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">5</div>
+      <div class="stat-sub">+1</div>
+      <div class="stat-label">Badges</div>
+    </div>
+  </div>
+
+  <div class="section-header"><h3>Actualités & Impact</h3></div>
+  <div class="urgent-banner" onclick="showScreen('urgent-detail')">
+    <div class="urg-label"><i class="fas fa-exclamation-triangle"></i> BESOIN URGENT</div>
+    <h4>Besoin urgent de O-</h4>
+    <p>Les stocks sont bas dans votre région (Auvergne-Rhône-Alpes).</p>
+    <button class="btn-share">Partager l'appel</button>
+  </div>
+
+  <div class="section-header mt-8"><h3>Centres proches</h3><span>Voir tout</span></div>
+  <div class="center-item" onclick="showScreen('map-page')">
+    <div class="center-icon"><i class="fas fa-hospital"></i></div>
+    <div class="center-info">
+      <h4>EFS Lyon Confluence</h4>
+      <p>1 Place de la Comédie, 69002 Lyon</p>
+    </div>
+    <div class="center-arrow">›</div>
+  </div>
+  <div class="center-item" onclick="showScreen('map-page')">
+    <div class="center-icon"><i class="fas fa-hospital"></i></div>
+    <div class="center-info">
+      <h4>CHU de Lyon</h4>
+      <p>103 Grande Rue de la Guillotière</p>
+    </div>
+    <div class="center-arrow">›</div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="showScreen('donor-home')"><div class="nav-icon"><i class="fas fa-home"></i></div><div class="nav-label">Accueil</div></div>
+    <div class="nav-item" onclick="showScreen('map-page')"><div class="nav-icon"><i class="fas fa-map"></i></div><div class="nav-label">Carte</div></div>
+    <div class="nav-center" onclick="openNewDon()"><div class="nav-icon"><i class="fas fa-plus"></i></div></div>
+    <div class="nav-item" onclick="showScreen('history-page')"><div class="nav-icon"><i class="fas fa-history"></i></div><div class="nav-label">Historique</div></div>
+    <div class="nav-item" onclick="showScreen('profile-page')"><div class="nav-icon"><i class="fas fa-user"></i></div><div class="nav-label">Profil</div></div>
+  </div>
+</div>
+
+<!-- ===== DONATE PAGE ===== -->
+<div class="screen pb-100" id="donate-page">
+  <div class="topbar">
+    <button class="topbar-back" onclick="showScreen('donor-home')">←</button>
+    <span class="topbar-title">Faire un don</span>
+    <div style="width:34px"></div>
+  </div>
+  <div class="donate-hero">
+    <h2>Sauvez des vies</h2>
+    <p>Choisissez le type de don qui vous convient le mieux. Chaque geste compte pour les patients.</p>
+  </div>
+
+  <div style="height:12px"></div>
+
+  <div class="donate-type-card" onclick="showScreen('map-page')">
+    <div style="width:100%;height:140px;background:var(--grey2);display:flex;align-items:center;justify-content:center;font-size:40px"><i class="fas fa-tint"></i></div>
+    <div class="donate-type-body">
+      <div class="badge-popular">LE PLUS COURANT</div>
+      <h3>Sang Total</h3>
+      <div class="freq"><i class="fas fa-tint"></i> Fréquence : 8 semaines</div>
+      <p class="desc">Le don classique qui donne tous les composants — globules rouges, plasma, plaquettes.</p>
+      <div class="criteria-box">
+        <div class="criteria-label">CRITÈRES D'ÉLIGIBILITÉ</div>
+        <div class="criteria-row"><span><i class="fas fa-calendar"></i></span> Âge : 18 à 70 ans</div>
+        <div class="criteria-row"><span><i class="fas fa-balance-scale"></i></span> Poids : min. 50 kg</div>
+      </div>
+      <button class="btn-find"><i class="fas fa-calendar"></i> Trouver un créneau</button>
+    </div>
+  </div>
+
+  <div class="donate-type-card">
+    <div style="width:100%;height:140px;background:var(--grey2);display:flex;align-items:center;justify-content:center;font-size:40px"><i class="fas fa-balance-scale"></i></div>
+    <div class="donate-type-body">
+      <h3>Plasma</h3>
+      <div class="freq"><i class="fas fa-balance-scale"></i> Fréquence : 2 semaines</div>
+      <p class="desc">Essentiel pour soigner les grands brûlés et les patients immunodéficients.</p>
+      <div class="criteria-box">
+        <div class="criteria-label">CRITÈRES D'ÉLIGIBILITÉ</div>
+        <div class="criteria-row"><span><i class="fas fa-calendar"></i></span> Âge : 18 à 65 ans</div>
+        <div class="criteria-row"><span><i class="fas fa-clock-o"></i></span> Env. 45-60 minutes</div>
+      </div>
+      <button class="btn-find-dark"><i class="fas fa-calendar"></i> Trouver un créneau</button>
+    </div>
+  </div>
+
+  <div class="donate-type-card">
+    <div style="width:100%;height:140px;background:var(--grey2);display:flex;align-items:center;justify-content:center;font-size:40px"><i class="fas fa-microscope"></i></div>
+    <div class="donate-type-body">
+      <h3>Plaquettes</h3>
+      <div class="freq"><i class="fas fa-microscope"></i> Fréquence : 4 semaines</div>
+      <p class="desc">Vital pour les patients atteints de leucémie ou de cancers. Les plaquettes ont une durée de vie très courte (7 jours).</p>
+      <div class="criteria-box">
+        <div class="criteria-label">CRITÈRES D'ÉLIGIBILITÉ</div>
+        <div class="criteria-row"><span><i class="fas fa-calendar"></i></span> Âge : 18 à 60 ans</div>
+        <div class="criteria-row"><span><i class="fas fa-tint"></i></span> Saines artères/veines</div>
+      </div>
+      <button class="btn-find-dark"><i class="fas fa-calendar"></i> Trouver un créneau</button>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('donor-home')"><div class="nav-icon"><i class="fas fa-home"></i></div><div class="nav-label">Accueil</div></div>
+    <div class="nav-item" onclick="showScreen('map-page')"><div class="nav-icon"><i class="fas fa-map"></i></div><div class="nav-label">Carte</div></div>
+    <div class="nav-center" onclick="openNewDon()"><div class="nav-icon"><i class="fas fa-plus"></i></div></div>
+    <div class="nav-item" onclick="showScreen('history-page')"><div class="nav-icon"><i class="fas fa-history"></i></div><div class="nav-label">Historique</div></div>
+    <div class="nav-item" onclick="showScreen('profile-page')"><div class="nav-icon"><i class="fas fa-user"></i></div><div class="nav-label">Profil</div></div>
+  </div>
+</div>
+
+<!-- ===== MAP PAGE ===== -->
+<div class="screen pb-100" id="map-page">
+  <div style="position:relative">
+    <div class="map-view">
+      <div class="map-placeholder" style="background:#D5E8D4;font-size:20px;color:#666;display:flex;flex-direction:column;gap:8px">
+        <span style="font-size:48px"><i class="fas fa-map"></i></span>
+        <span>Carte des centres</span>
+      </div>
+      <div class="map-search">
+        <span><i class="fas fa-search"></i></span>
+        <input placeholder="Rechercher un centre...">
+      </div>
+    </div>
+  </div>
+  <div style="padding:16px 0 0">
+    <div class="center-card" onclick="showScreen('don-detail')">
+      <div class="cc-top">
+        <div>
+          <h4>EFS Lyon Confluence</h4>
+          <div class="address"><i class="fas fa-map-marker-alt"></i> 1 Place de la Comédie, 69002 Lyon</div>
+        </div>
+        <div>
+          <div class="badge-open">OUVERT</div>
+          <div class="dist-tag" style="text-align:right;margin-top:4px">1.2 km</div>
+        </div>
+      </div>
+      <div class="types">Type de don : Sang, Plasma, Plaquettes</div>
+      <div class="horaires">Prochain créneau : Auj. à 15:30</div>
+      <div class="cc-actions">
+        <button class="btn-rdv"><i class="fas fa-calendar"></i> Prendre RDV</button>
+        <button class="btn-dir"><i class="fas fa-map-marker-alt"></i></button>
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="cc-top">
+        <div>
+          <h4>CHU de Nantes</h4>
+          <div class="address"><i class="fas fa-map-marker-alt"></i> 5 Allée de l'Île Gloriette, 44000 Nantes</div>
+        </div>
+        <div>
+          <div class="badge-closed">FERMÉ</div>
+          <div class="dist-tag" style="text-align:right;margin-top:4px">3.8 km</div>
+        </div>
+      </div>
+      <div class="types">Type de don : Sang, Plasma</div>
+      <div class="horaires">Prochain créneau : Demain à 09:00</div>
+      <div class="cc-actions">
+        <button class="btn-rdv"><i class="fas fa-calendar"></i> Prendre RDV</button>
+        <button class="btn-dir"><i class="fas fa-map-marker-alt"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('donor-home')"><div class="nav-icon"><i class="fas fa-home"></i></div><div class="nav-label">Accueil</div></div>
+    <div class="nav-item active" onclick="showScreen('map-page')"><div class="nav-icon"><i class="fas fa-map"></i></div><div class="nav-label">Carte</div></div>
+    <div class="nav-center" onclick="openNewDon()"><div class="nav-icon"><i class="fas fa-plus"></i></div></div>
+    <div class="nav-item" onclick="showScreen('history-page')"><div class="nav-icon"><i class="fas fa-history"></i></div><div class="nav-label">Historique</div></div>
+    <div class="nav-item" onclick="showScreen('profile-page')"><div class="nav-icon"><i class="fas fa-user"></i></div><div class="nav-label">Profil</div></div>
+  </div>
+</div>
+
+<!-- ===== HISTORY PAGE ===== -->
+<div class="screen pb-100" id="history-page">
+  <div class="topbar">
+    <span class="topbar-title">Historique</span>
+    <div class="topbar-bell"><i class="fas fa-bell"></i><div class="bell-dot"></div></div>
+  </div>
+  <p style="padding:12px 20px 0;font-size:13px;color:var(--grey3)">Retrouvez l'ensemble de vos dons et contributions.</p>
+  <div class="tab-bar">
+    <div class="tab-btn active" id="tab-dons" onclick="switchHistTab('dons')">Dons passés</div>
+    <div class="tab-btn" id="tab-certs" onclick="switchHistTab('certs')">Certificats</div>
+  </div>
+
+  <div id="hist-dons-panel" style="padding-top:16px">
+    <div class="history-item" onclick="showScreen('don-detail')">
+      <div class="hi-top">
+        <div class="hi-icon sang"><i class="fas fa-tint"></i></div>
+        <div class="hi-info">
+          <h4>Sang total</h4>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:2px">
+            <span style="font-size:12px;color:var(--grey3)"><i class="fas fa-calendar"></i> 14 Octobre 2023</span>
+          </div>
+          <div style="font-size:12px;color:var(--grey3)"><i class="fas fa-hospital"></i> EFS – Centre de transfusion, Bordeaux</div>
+        </div>
+        <div class="hi-badge traite">TRAITÉ</div>
+      </div>
+      <button class="btn-details">Détails du don ›</button>
+    </div>
+    <div class="history-item">
+      <div class="hi-top">
+        <div class="hi-icon plasma"><i class="fas fa-balance-scale"></i></div>
+        <div class="hi-info">
+          <h4>Plasma</h4>
+          <div style="font-size:12px;color:var(--grey3)"><i class="fas fa-calendar"></i> 22 Juillet 2023</div>
+          <div style="font-size:12px;color:var(--grey3)"><i class="fas fa-hospital"></i> Hôpital Pellegrin, Bordeaux</div>
+        </div>
+        <div class="hi-badge refuse">REFUSÉ</div>
+      </div>
+      <button class="btn-details">Détails du don ›</button>
+    </div>
+    <div class="history-item">
+      <div class="hi-top">
+        <div class="hi-icon sang"><i class="fas fa-tint"></i></div>
+        <div class="hi-info">
+          <h4>Sang total</h4>
+          <div style="font-size:12px;color:var(--grey3)"><i class="fas fa-calendar"></i> 10 Mars 2023</div>
+          <div style="font-size:12px;color:var(--grey3)"><i class="fas fa-hospital"></i> Josée Van – Place de la Victoire</div>
+        </div>
+        <div class="hi-badge traite">TRAITÉ</div>
+      </div>
+      <button class="btn-details">Détails du don ›</button>
+    </div>
+  </div>
+
+  <div id="hist-certs-panel" style="display:none">
+    <div style="display:flex;gap:8px;padding:12px 20px 0;overflow-x:auto;scrollbar-width:none">
+      <div class="chip active">Tous</div>
+      <div class="chip outline">Sang</div>
+      <div class="chip outline">Plasma</div>
+      <div class="chip outline">Plaquettes</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-top">
+        <div class="cert-type-badge sang">SANG TOTAL</div>
+        <div class="cert-img" style="display:flex;align-items:center;justify-content:center;font-size:30px">🛡</div>
+        <div class="cert-info">
+          <h4>Don de Sang</h4>
+          <p><i class="fas fa-calendar"></i> 10 Octobre 2023 — Centre de Transfusion, CNTS</p>
+        </div>
+      </div>
+      <button class="btn-pdf"><i class="fas fa-download"></i> Télécharger en PDF</button>
+    </div>
+    <div class="cert-item">
+      <div class="cert-top">
+        <div class="cert-type-badge plasma">PLASMA</div>
+        <div class="cert-img" style="display:flex;align-items:center;justify-content:center;font-size:30px"><i class="fas fa-balance-scale"></i></div>
+        <div class="cert-info">
+          <h4>Don de Plasma</h4>
+          <p><i class="fas fa-calendar"></i> 05 Juillet 2023 — Hôpital Médical Garrison</p>
+        </div>
+      </div>
+      <button class="btn-pdf"><i class="fas fa-download"></i> Télécharger en PDF</button>
+    </div>
+    <div class="cert-item">
+      <div class="cert-top">
+        <div class="cert-type-badge plaquettes">PLAQUETTES</div>
+        <div class="cert-img" style="display:flex;align-items:center;justify-content:center;font-size:30px"><i class="fas fa-microscope"></i></div>
+        <div class="cert-info">
+          <h4>Don de Plaquettes</h4>
+          <p><i class="fas fa-calendar"></i> 20 Mars 2023 — Hôpital Laupinières</p>
+        </div>
+      </div>
+      <button class="btn-pdf"><i class="fas fa-download"></i> Télécharger en PDF</button>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('donor-home')"><div class="nav-icon"><i class="fas fa-home"></i></div><div class="nav-label">Accueil</div></div>
+    <div class="nav-item" onclick="showScreen('map-page')"><div class="nav-icon"><i class="fas fa-map"></i></div><div class="nav-label">Carte</div></div>
+    <div class="nav-center" onclick="openNewDon()"><div class="nav-icon"><i class="fas fa-plus"></i></div></div>
+    <div class="nav-item active"><div class="nav-icon"><i class="fas fa-history"></i></div><div class="nav-label">Historique</div></div>
+    <div class="nav-item" onclick="showScreen('profile-page')"><div class="nav-icon"><i class="fas fa-user"></i></div><div class="nav-label">Profil</div></div>
+  </div>
+</div>
+
+<!-- ===== PROFILE PAGE ===== -->
+<div class="screen pb-100" id="profile-page">
+  <div class="profile-header-card">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+      <div class="topbar-bell"><i class="fas fa-bell"></i><div class="bell-dot"></div></div>
+    </div>
+    <div class="profile-avatar" style="display:flex;align-items:center;justify-content:center;font-size:28px"><i class="fas fa-male"></i></div>
+    <div class="profile-name">Jean Dupont</div>
+    <div class="profile-badge">DONNEUR RÉGULIER</div>
+    <div class="profile-since">Membre depuis 2022</div>
+  </div>
+
+  <div class="profile-stats">
+    <div class="pstat">
+      <div class="val" style="color:var(--red)">O+</div>
+      <div class="lbl">Groupe Sanguin</div>
+    </div>
+    <div class="pstat">
+      <div class="val">12</div>
+      <div class="lbl">Total Dons</div>
+    </div>
+  </div>
+
+  <div class="qr-card">
+    <h4>E.R Code de Check-in</h4>
+    <div class="qr-code">
+      <svg width="90" height="90" viewBox="0 0 90 90">
+        <rect width="90" height="90" fill="white"/>
+        <rect x="5" y="5" width="30" height="30" fill="none" stroke="#333" stroke-width="3"/>
+        <rect x="10" y="10" width="20" height="20" fill="#333"/>
+        <rect x="55" y="5" width="30" height="30" fill="none" stroke="#333" stroke-width="3"/>
+        <rect x="60" y="10" width="20" height="20" fill="#333"/>
+        <rect x="5" y="55" width="30" height="30" fill="none" stroke="#333" stroke-width="3"/>
+        <rect x="10" y="60" width="20" height="20" fill="#333"/>
+        <rect x="42" y="42" width="6" height="6" fill="#E53935"/>
+        <rect x="50" y="42" width="6" height="6" fill="#333"/>
+        <rect x="58" y="42" width="6" height="6" fill="#333"/>
+        <rect x="42" y="50" width="6" height="6" fill="#333"/>
+        <rect x="50" y="50" width="6" height="6" fill="#E53935"/>
+        <rect x="58" y="50" width="6" height="6" fill="#333"/>
+        <rect x="66" y="42" width="6" height="6" fill="#333"/>
+        <rect x="66" y="50" width="6" height="6" fill="#333"/>
+        <rect x="66" y="58" width="6" height="6" fill="#333"/>
+        <rect x="50" y="58" width="6" height="6" fill="#333"/>
+        <rect x="58" y="58" width="6" height="6" fill="#E53935"/>
+      </svg>
+    </div>
+    <div class="qr-sub">Présentez ce code lors de votre arrivée au centre de collecte</div>
+  </div>
+
+  <div class="profile-menu-section">
+    <div class="menu-item" onclick="showScreen('history-page')">
+      <div class="mi-icon red"><i class="fas fa-trophy"></i></div>
+      <div class="mi-text"><h4>Mes Certificats</h4><p>Accédez à vos attestations de don</p></div>
+      <div class="mi-arrow">›</div>
+    </div>
+    <div class="menu-item">
+      <div class="mi-icon blue"><i class="fas fa-history"></i></div>
+      <div class="mi-text"><h4>Historique Récent</h4><p>Don de Sang · Hôp. St-Louis, Paris</p></div>
+      <div class="mi-arrow">›</div>
+    </div>
+  </div>
+
+  <button class="btn-logout" onclick="showScreen('onboarding')"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('donor-home')"><div class="nav-icon"><i class="fas fa-home"></i></div><div class="nav-label">Accueil</div></div>
+    <div class="nav-item" onclick="showScreen('map-page')"><div class="nav-icon"><i class="fas fa-map"></i></div><div class="nav-label">Carte</div></div>
+    <div class="nav-center" onclick="openNewDon()"><div class="nav-icon"><i class="fas fa-plus"></i></div></div>
+    <div class="nav-item" onclick="showScreen('history-page')"><div class="nav-icon"><i class="fas fa-history"></i></div><div class="nav-label">Historique</div></div>
+    <div class="nav-item active"><div class="nav-icon"><i class="fas fa-user"></i></div><div class="nav-label">Profil</div></div>
+  </div>
+</div>
+
+<!-- ===== NOTIFICATIONS ===== -->
+<div class="screen pb-100" id="notif-page">
+  <div class="topbar">
+    <button class="topbar-back" onclick="history.back()">←</button>
+    <span class="topbar-title">Notifications</span>
+    <span style="font-size:12px;color:var(--red);font-weight:700;cursor:pointer">Tout lire</span>
+  </div>
+  <div class="notif-tabs">
+    <div class="notif-tab active">Toutes</div>
+    <div class="notif-tab">Urgences</div>
+    <div class="notif-tab">Rappels</div>
+    <div class="notif-tab">Dons</div>
+  </div>
+  <div class="notif-date-header">Aujourd'hui</div>
+  <div class="notif-item urgent">
+    <div class="ni-row">
+      <div class="ni-icon-wrap urg"><i class="fas fa-exclamation-triangle"></i>️</div>
+      <div class="ni-content">
+        <h4>URGENT : Besoin de sang O-</h4>
+        <p>L'Hôpital Central de votre groupe sanguin pour une intervention critique.</p>
+        <button class="btn-jr">Je m'y rends</button>
+      </div>
+      <div class="ni-time"><span class="badge-now">MAINTENANT</span></div>
+    </div>
+  </div>
+  <div class="notif-item">
+    <div class="ni-row">
+      <div class="ni-icon-wrap cal"><i class="fas fa-calendar"></i></div>
+      <div class="ni-content">
+        <h4>Rappel de don</h4>
+        <p>Votre don est prévu demain à 09h00 au Centre de Transfusion. N'oubliez pas de bien vous hydrater.</p>
+      </div>
+      <div class="ni-time" style="font-size:10px;color:var(--grey3)">11h34</div>
+    </div>
+  </div>
+  <div class="notif-date-header">Hier</div>
+  <div class="notif-item">
+    <div class="ni-row">
+      <div class="ni-icon-wrap ok"><i class="fas fa-sign-out-alt"></i></div>
+      <div class="ni-content">
+        <h4>Don validé</h4>
+        <p>Félicitations ! Votre don du 12 Octobre a été traité avec succès. Vous avez sauvé jusqu'à 3 vies.</p>
+      </div>
+      <div class="ni-time" style="font-size:10px;color:var(--grey3)">Hier</div>
+    </div>
+  </div>
+  <div class="notif-item">
+    <div class="ni-row">
+      <div class="ni-icon-wrap badge"><i class="fas fa-trophy"></i></div>
+      <div class="ni-content">
+        <h4>Nouveau Badge</h4>
+        <p>Vous avez débloqué le badge "Donneur Régulier" ! Continuez ainsi.</p>
+      </div>
+      <div class="ni-time" style="font-size:10px;color:var(--grey3)">Hier</div>
+    </div>
+  </div>
+  <div class="notif-item">
+    <div class="ni-row">
+      <div class="ni-icon-wrap alert"><i class="fas fa-exclamation-triangle"></i></div>
+      <div class="ni-content">
+        <h4>Alerte Stock Bas : A+</h4>
+        <p>Les réserves de groupe A+ sont actuellement faibles dans votre région.</p>
+      </div>
+      <div class="ni-time" style="font-size:10px;color:var(--grey3)">Hier</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== URGENT DETAIL ===== -->
+<div class="screen pb-100" id="urgent-detail">
+  <div class="topbar">
+    <button class="topbar-back" onclick="showScreen('donor-home')">←</button>
+    <span class="topbar-title">Détails Urgence</span>
+    <span style="font-size:18px;cursor:pointer"><i class="fas fa-arrow-up-right"></i></span>
+  </div>
+  <div style="position:relative">
+    <div style="width:100%;height:200px;background:var(--grey2);display:flex;align-items:center;justify-content:center;font-size:48px"><i class="fas fa-hospital"></i></div>
+    <div class="urgent-badge"><i class="fa-solid fa-bolt-lightning"></i> URGENT</div>
+  </div>
+  <div class="urgent-body">
+    <div class="urgent-blood-title">Besoin Urgent : O-</div>
+    <div class="urgent-hospital"><i class="fas fa-map-marker-alt"></i> Hôpital Central de Lyon</div>
+    <div class="urgent-desc">L'Hôpital Central de Lyon a un besoin critique de sang O- suite à un afflux important de patients. Votre don peut sauver une vie immédiatement.</div>
+    <div class="localisation-section">
+      <h4><i class="fas fa-map-marker-alt"></i> Localisation</h4>
+      <div class="mini-map"><i class="fas fa-map"></i></div>
+      <div style="font-size:12px;color:var(--grey3);margin-bottom:16px">1 Place de l'Hôpital, 69002 Lyon</div>
+    </div>
+    <button class="btn-rdv-now"><i class="fas fa-calendar"></i> Prendre RDV Maintenant</button>
+    <div class="time-left">Temps estimé du trajet : 15 min</div>
+  </div>
+</div>
+
+<!-- ===== DON DETAIL ===== -->
+<div class="screen pb-100" id="don-detail">
+  <div class="topbar">
+    <button class="topbar-back" onclick="showScreen('history-page')">←</button>
+    <span class="topbar-title">Détails du Don</span>
+    <span style="font-size:18px;cursor:pointer">⋮</span>
+  </div>
+  <div class="don-success-header">
+    <div class="don-ok-icon"><i class="fas fa-sign-out-alt"></i></div>
+    <div class="don-status-badge"><i class="fas fa-sign-out-alt"></i> DON VALIDÉ & TERMINÉ</div>
+    <h2>Merci pour votre don !</h2>
+    <p>Votre générosité sauve des vies au quotidien.</p>
+  </div>
+  <div class="don-info-section">
+    <div class="dis-header">
+      <h3><i class="fas fa-history"></i> Informations Générales</h3>
+    </div>
+    <div class="detail-row"><div class="dr-key">ID du Don</div><div class="dr-val">#HEMO-98234</div></div>
+    <div class="detail-row"><div class="dr-key">Date & Heure</div><div class="dr-val">24 Oct. 2023 · 10:30</div></div>
+    <div class="detail-row"><div class="dr-key">Lieu</div><div class="dr-val">CHU de Nantes</div></div>
+    <div class="detail-row"><div class="dr-key">Type de Don</div><div class="dr-val red"><i class="fas fa-tint"></i> Sang Total</div></div>
+  </div>
+  <div class="don-info-section">
+    <div class="dis-header">
+      <h3><i class="fas fa-heart"></i> Résultats de Santé</h3>
+      <div class="dis-badge optimal">OPTIMAUX</div>
+    </div>
+    <div class="health-grid">
+      <div class="health-metric">
+        <div class="hm-label">Hémoglobine</div>
+        <div class="hm-val">14.2 <span class="hm-unit">g/L</span></div>
+      </div>
+      <div class="health-metric">
+        <div class="hm-label">Tension</div>
+        <div class="hm-val">12/8 <span class="hm-unit">mmHg</span></div>
+      </div>
+      <div class="health-metric">
+        <div class="hm-label">Pouls</div>
+        <div class="hm-val">72 <span class="hm-unit">BPM</span></div>
+      </div>
+      <div class="health-metric">
+        <div class="hm-label">Température</div>
+        <div class="hm-val">36.6 <span class="hm-unit">°C</span></div>
+      </div>
+    </div>
+    <div class="all-normal-note"><i class="fas fa-sign-out-alt"></i> Tous les paramètres sont dans la norme. Vous êtes en pleine forme !</div>
+  </div>
+  <div style="padding:0 20px 20px">
+    <button class="btn-share-action"><i class="fas fa-arrow-up-right"></i> Partager mon action</button>
+    <div class="share-sub">Partagez votre don pour encourager vos amis à sauver des vies. Un petit geste peut inspirer une grande cause.</div>
+  </div>
+</div>
+
+<!-- ===== ADMIN HOME ===== -->
+<div class="screen pb-100" id="admin-home">
+  <div class="admin-header">
+    <div class="admin-logo">
+      <svg width="28" height="28" viewBox="0 0 80 80" fill="none">
+        <path d="M40 8 C40 8 16 26 16 46 C16 59 27 68 40 68 C53 68 64 59 64 46 C64 26 40 8 40 8Z" fill="#E53935"/>
+        <path d="M30 46 L40 36 L50 46" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M40 36 L40 56" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="admin-logo" style="font-family:'Poppins';font-weight:800;font-size:16px;color:var(--red)">HEMOLINK</span>
+    </div>
+    <div class="topbar-bell" onclick="showScreen('admin-notifs')"><i class="fas fa-bell"></i><div class="bell-dot"></div></div>
+  </div>
+  <button class="urgent-call-btn" onclick="showScreen('urgency-page')"><i class="fa-solid fa-bolt-lightning"></i> LANCER UN APPEL D'URGENCE</button>
+  <div class="section-header"><h3>Stocks en temps réel</h3><span onclick="showScreen('stocks-page')">Voir détails</span></div>
+  <div class="stocks-grid">
+    <div class="stock-mini">
+      <div class="sm-top"><div class="sm-blood">A+</div><div class="sm-change up">+5%</div></div>
+      <div class="sm-pct" style="color:var(--green)">85%</div>
+      <div class="progress-bar mt-8"><div class="progress-fill green" style="width:85%"></div></div>
+      <div class="sm-level">NIVEAU OPTIMAL</div>
+    </div>
+    <div class="stock-mini">
+      <div class="sm-top"><div class="sm-blood">B</div><div class="sm-change down">-2%</div></div>
+      <div class="sm-pct" style="color:var(--orange)">42%</div>
+      <div class="progress-bar mt-8"><div class="progress-fill orange" style="width:42%"></div></div>
+      <div class="sm-level">NIVEAU MODÉRÉ</div>
+    </div>
+    <div class="stock-mini">
+      <div class="sm-top"><div class="sm-blood">AB-</div><div class="sm-change down">-1%</div></div>
+      <div class="sm-pct" style="color:var(--red)">15%</div>
+      <div class="progress-bar mt-8"><div class="progress-fill red" style="width:15%"></div></div>
+      <div class="sm-level" style="color:var(--red)">ALERTE CRITIQUE</div>
+    </div>
+    <div class="stock-mini">
+      <div class="sm-top"><div class="sm-blood">O-</div><div class="sm-change up">+1%</div></div>
+      <div class="sm-pct" style="color:var(--green)">60%</div>
+      <div class="progress-bar mt-8"><div class="progress-fill green" style="width:60%"></div></div>
+      <div class="sm-level">NIVEAU STABLE</div>
+    </div>
+  </div>
+  <div class="rdv-today">
+    <div class="rdv-header">
+      <h3>Rendez-vous du jour</h3>
+      <span><i class="fas fa-calendar"></i> 12 Octobre</span>
+    </div>
+    <div class="rdv-row">
+      <div class="rdv-avatar-sm">JD</div>
+      <div class="rdv-info"><h4>Jean Dupont</h4><p>Don de sang · 09:30</p></div>
+      <div class="rdv-status arrive">Arrivé</div>
+    </div>
+    <div class="rdv-row">
+      <div class="rdv-avatar-sm">ML</div>
+      <div class="rdv-info"><h4>Marie Laurent</h4><p>Don de plasma · 10:15</p></div>
+      <div class="rdv-status attente">En attente</div>
+    </div>
+    <div class="rdv-row">
+      <div class="rdv-avatar-sm">PB</div>
+      <div class="rdv-info"><h4>Pierre Bertrand</h4><p>Don de sang total · 11:00</p></div>
+      <div class="rdv-status attente">En attente</div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="showScreen('admin-home')"><div class="nav-icon"><i class="fas fa-home"></i></div><div class="nav-label">Accueil</div></div>
+    <div class="nav-item" onclick="showScreen('stocks-page')"><div class="nav-icon"><i class="fas fa-tint"></i></div><div class="nav-label">Stocks</div></div>
+    <div class="nav-center" onclick="showScreen('scanner-page')"><div class="nav-icon"><i class="fas fa-camera"></i></div></div>
+    <div class="nav-item" onclick="showScreen('agenda-page')"><div class="nav-icon"><i class="fas fa-calendar"></i></div><div class="nav-label">Agenda</div></div>
+    <div class="nav-item" onclick="showScreen('settings-page')"><div class="nav-icon"><i class="fas fa-cog"></i></div><div class="nav-label">Paramètres</div></div>
+  </div>
+</div>
+
+<!-- ===== STOCKS PAGE ===== -->
+<div class="screen pb-100" id="stocks-page">
+  <div class="topbar">
+    <button class="topbar-back" onclick="showScreen('admin-home')">←</button>
+    <span class="topbar-title">Gestion Des Stocks</span>
+    <div style="width:34px"></div>
+  </div>
+  <div class="stocks-header-card">
+    <div class="sh-left">
+      <h3>État des Stocks</h3>
+      <p>Dernière mise à jour : Aujourd'hui, 10:30</p>
+    </div>
+    <button class="btn-update"><i class="fa-solid fa-arrows-rotate"></i> Mettre à jour</button>
+  </div>
+  <div class="stock-legend">
+    <div class="legend-item"><div class="legend-dot green"></div>Optimal</div>
+    <div class="legend-item"><div class="legend-dot orange"></div>Alerte</div>
+    <div class="legend-item"><div class="legend-dot red"></div>Critique</div>
+  </div>
+
+  <div class="blood-stock-item">
+    <div class="bsi-top">
+      <div class="bsi-blood"><div class="blood-type">A+</div></div>
+      <div class="bsi-status optimal">OPTIMAL</div>
+    </div>
+    <div class="bsi-nums"><span class="current">84 poches</span><span class="target">Objectif : 100</span></div>
+    <div class="progress-bar"><div class="progress-fill green" style="width:84%"></div></div>
+    <div class="bsi-pct">84%</div>
+  </div>
+  <div class="blood-stock-item">
+    <div class="bsi-top">
+      <div class="bsi-blood"><div class="blood-type">A-</div></div>
+      <div class="bsi-status alerte">ALERTE</div>
+    </div>
+    <div class="bsi-nums"><span class="current">23 poches</span><span class="target">Objectif : 80</span></div>
+    <div class="progress-bar"><div class="progress-fill orange" style="width:29%"></div></div>
+    <div class="bsi-pct">29%</div>
+  </div>
+  <div class="blood-stock-item">
+    <div class="bsi-top">
+      <div class="bsi-blood"><div class="blood-type">B+</div></div>
+      <div class="bsi-status optimal">OPTIMAL</div>
+    </div>
+    <div class="bsi-nums"><span class="current">62 poches</span><span class="target">Objectif : 80</span></div>
+    <div class="progress-bar"><div class="progress-fill green" style="width:78%"></div></div>
+    <div class="bsi-pct">78%</div>
+  </div>
+  <div class="blood-stock-item">
+    <div class="bsi-top">
+      <div class="bsi-blood"><div class="blood-type">B-</div></div>
+      <div class="bsi-status alerte">ALERTE</div>
+    </div>
+    <div class="bsi-nums"><span class="current">70 poches</span><span class="target">Objectif : 100</span></div>
+    <div class="progress-bar"><div class="progress-fill orange" style="width:70%"></div></div>
+    <div class="bsi-pct">70%</div>
+  </div>
+  <div class="blood-stock-item">
+    <div class="bsi-top">
+      <div class="bsi-blood"><div class="blood-type">AB+</div></div>
+      <div class="bsi-status critique">CRITIQUE</div>
+    </div>
+    <div class="bsi-nums"><span class="current">12 poches</span><span class="target">Objectif : 60</span></div>
+    <div class="progress-bar"><div class="progress-fill red" style="width:20%"></div></div>
+    <div class="bsi-pct">20%</div>
+  </div>
+  <div class="blood-stock-item">
+    <div class="bsi-top">
+      <div class="bsi-blood"><div class="blood-type">AB-</div></div>
+      <div class="bsi-status critique">CRITIQUE</div>
+    </div>
+    <div class="bsi-nums"><span class="current">5 poches</span><span class="target">Objectif : 40</span></div>
+    <div class="progress-bar"><div class="progress-fill red" style="width:12%"></div></div>
+    <div class="bsi-pct">12%</div>
+  </div>
+  <div class="blood-stock-item">
+    <div class="bsi-top">
+      <div class="bsi-blood"><div class="blood-type">O+</div></div>
+      <div class="bsi-status alerte">ALERTE</div>
+    </div>
+    <div class="bsi-nums"><span class="current">45 poches</span><span class="target">Objectif : 120</span></div>
+    <div class="progress-bar"><div class="progress-fill orange" style="width:37%"></div></div>
+    <div class="bsi-pct">37%</div>
+  </div>
+  <div class="blood-stock-item">
+    <div class="bsi-top">
+      <div class="bsi-blood"><div class="blood-type">O-</div></div>
+      <div class="bsi-status optimal">OPTIMAL</div>
+    </div>
+    <div class="bsi-nums"><span class="current">88 poches</span><span class="target">Objectif : 100</span></div>
+    <div class="progress-bar"><div class="progress-fill green" style="width:88%"></div></div>
+    <div class="bsi-pct">88%</div>
+  </div>
+
+  <div class="weekly-recap">
+    <h3>Aperçu Hebdomadaire</h3>
+    <div class="weekly-row"><span class="wr-label">Transfusions / jour</span><span class="wr-val green">+244 poches</span></div>
+    <div class="weekly-row"><span class="wr-label">Total dons / semaine</span><span class="wr-val red">-189 poches</span></div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('admin-home')"><div class="nav-icon"><i class="fas fa-home"></i></div><div class="nav-label">Accueil</div></div>
+    <div class="nav-item active"><div class="nav-icon"><i class="fas fa-tint"></i></div><div class="nav-label">Stocks</div></div>
+    <div class="nav-center" onclick="showScreen('scanner-page')"><div class="nav-icon"><i class="fas fa-camera"></i></div></div>
+    <div class="nav-item" onclick="showScreen('agenda-page')"><div class="nav-icon"><i class="fas fa-calendar"></i></div><div class="nav-label">Agenda</div></div>
+    <div class="nav-item" onclick="showScreen('settings-page')"><div class="nav-icon"><i class="fas fa-cog"></i></div><div class="nav-label">Paramètres</div></div>
+  </div>
+</div>
+
+<!-- ===== AGENDA PAGE ===== -->
+<div class="screen pb-100" id="agenda-page">
+  <div class="topbar">
+    <span class="topbar-title">Agenda</span>
+    <div class="topbar-bell"><i class="fas fa-search"></i></div>
+  </div>
+  <div class="calendar-card">
+    <div class="cal-header">
+      <button class="cal-nav">‹</button>
+      <h3>Octobre 2023</h3>
+      <button class="cal-nav">›</button>
+    </div>
+    <div class="cal-days-header">
+      <span>DIM</span><span>LUN</span><span>MAR</span><span>MER</span><span>JEU</span><span>VEN</span><span>SAM</span>
+    </div>
+    <div class="cal-grid">
+      <div class="cal-day other-month">24</div>
+      <div class="cal-day other-month">25</div>
+      <div class="cal-day other-month">26</div>
+      <div class="cal-day other-month">27</div>
+      <div class="cal-day other-month">28</div>
+      <div class="cal-day other-month">29</div>
+      <div class="cal-day other-month">30</div>
+      <div class="cal-day">1</div>
+      <div class="cal-day">2</div>
+      <div class="cal-day">3</div>
+      <div class="cal-day today">4</div>
+      <div class="cal-day" style="background:#FFEBEE;border-radius:50%">5</div>
+      <div class="cal-day">6</div>
+      <div class="cal-day">7</div>
+      <div class="cal-day">8</div>
+      <div class="cal-day">9</div>
+      <div class="cal-day">10</div>
+      <div class="cal-day">11</div>
+      <div class="cal-day">12</div>
+      <div class="cal-day">13</div>
+      <div class="cal-day">14</div>
+      <div class="cal-day">15</div>
+      <div class="cal-day">16</div>
+      <div class="cal-day">17</div>
+      <div class="cal-day">18</div>
+      <div class="cal-day">19</div>
+      <div class="cal-day">20</div>
+      <div class="cal-day">21</div>
+      <div class="cal-day">22</div>
+      <div class="cal-day" style="background:#FFF5F5;border-radius:50%">23</div>
+      <div class="cal-day" style="background:var(--dark-navy);color:#fff;border-radius:50%">24</div>
+      <div class="cal-day">25</div>
+      <div class="cal-day">26</div>
+      <div class="cal-day">27</div>
+      <div class="cal-day">28</div>
+    </div>
+  </div>
+
+  <div style="padding:0 20px 12px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="font-family:'Poppins';font-weight:700;font-size:14px;color:var(--text)">Aujourd'hui, 24 Octobre</div>
+      <div style="background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px">4 Restants</div>
+    </div>
+  </div>
+
+  <div class="rdv-list-item">
+    <div class="rli-time"><div class="hour">09:00</div></div>
+    <div class="rli-divider" style="background:var(--green)"></div>
+    <div class="rli-info">
+      <h4>Jean Dupont</h4>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block"></span><span style="font-size:11px;color:var(--grey3)">09:00</span></div>
+    </div>
+    <div class="rli-status confirme">CONFIRMÉ</div>
+    <button class="rli-more">⋮</button>
+  </div>
+  <div class="rdv-list-item">
+    <div class="rli-time"><div class="hour">10:30</div></div>
+    <div class="rli-divider" style="background:var(--orange)"></div>
+    <div class="rli-info">
+      <h4>Sophie Martin</h4>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;background:var(--orange);border-radius:50%;display:inline-block"></span><span style="font-size:11px;color:var(--grey3)">10:30</span></div>
+    </div>
+    <div class="rli-status arrive" style="background:#FFF8E1;color:var(--orange)">EN ATTENTE</div>
+    <button class="rli-more">⋮</button>
+  </div>
+  <div class="rdv-list-item">
+    <div class="rli-time"><div class="hour">11:15</div></div>
+    <div class="rli-divider" style="background:var(--blue)"></div>
+    <div class="rli-info">
+      <h4>Marc Lavigne</h4>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;background:var(--blue);border-radius:50%;display:inline-block"></span><span style="font-size:11px;color:var(--grey3)">11:15</span></div>
+    </div>
+    <div class="rli-status termine">ARRIVÉ</div>
+    <button class="rli-more">⋮</button>
+  </div>
+  <div class="rdv-list-item">
+    <div class="rli-time"><div class="hour">14:00</div></div>
+    <div class="rli-divider" style="background:var(--green)"></div>
+    <div class="rli-info">
+      <h4>Claire Petit</h4>
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block"></span><span style="font-size:11px;color:var(--grey3)">14:00</span></div>
+    </div>
+    <div class="rli-status confirme">CONFIRMÉ</div>
+    <button class="rli-more">⋮</button>
+  </div>
+  <div style="display:flex;justify-content:flex-end;padding:0 20px 16px">
+    <div style="width:48px;height:48px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(229,57,53,0.4)">+</div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('admin-home')"><div class="nav-icon"><i class="fas fa-home"></i></div><div class="nav-label">Accueil</div></div>
+    <div class="nav-item" onclick="showScreen('stocks-page')"><div class="nav-icon"><i class="fas fa-tint"></i></div><div class="nav-label">Stocks</div></div>
+    <div class="nav-center" onclick="showScreen('scanner-page')"><div class="nav-icon"><i class="fas fa-camera"></i></div></div>
+    <div class="nav-item active"><div class="nav-icon"><i class="fas fa-calendar"></i></div><div class="nav-label">Agenda</div></div>
+    <div class="nav-item" onclick="showScreen('settings-page')"><div class="nav-icon"><i class="fas fa-cog"></i></div><div class="nav-label">Paramètres</div></div>
+  </div>
+</div>
+
+<!-- ===== DONORS PAGE (Admin) ===== -->
+<div class="screen pb-100" id="donors-page">
+  <div class="topbar">
+    <button class="topbar-back" onclick="showScreen('admin-home')">←</button>
+    <span class="topbar-title">Donneurs</span>
+    <div class="topbar-bell"><i class="fas fa-bell"></i><div class="bell-dot"></div></div>
+  </div>
+  <div class="search-bar">
+    <div class="search-input-wrap">
+      <span><i class="fas fa-search"></i></span>
+      <input placeholder="Rechercher un donneur par nom ou groupe...">
+    </div>
+  </div>
+  <div class="filter-chips">
+    <div class="chip active">Tous</div>
+    <div class="chip outline">O+</div>
+    <div class="chip outline">A-</div>
+    <div class="chip urgent">Urgents</div>
+  </div>
+  <div style="padding-top:8px">
+    <div class="donor-item">
+      <div class="di-top">
+        <div class="di-avatar" style="display:flex;align-items:center;justify-content:center;font-size:20px"><i class="fas fa-male"></i></div>
+        <div class="di-info">
+          <h4>Jean Dupont</h4>
+          <p>Dernier don : 12 Oct. 2023</p>
+        </div>
+        <div class="di-blood">A+</div>
+      </div>
+      <button class="btn-voir" onclick="showScreen('scan-result')"><i class="fas fa-eye"></i> Voir Dossier</button>
+    </div>
+    <div class="donor-item">
+      <div class="di-top">
+        <div class="di-avatar" style="display:flex;align-items:center;justify-content:center;font-size:20px"><i class="fas fa-male"></i></div>
+        <div class="di-info">
+          <h4>Marie Leroy</h4>
+          <p>Dernier don : 05 Jan. 2024</p>
+        </div>
+        <div class="di-blood">B-</div>
+      </div>
+      <button class="btn-voir"><i class="fas fa-eye"></i> Voir Dossier</button>
+    </div>
+    <div class="donor-item">
+      <div class="di-top">
+        <div class="di-avatar" style="display:flex;align-items:center;justify-content:center;font-size:20px"><i class="fas fa-male"></i></div>
+        <div class="di-info">
+          <h4>Lucas Martin</h4>
+          <p>Dernier don : 22 Déc. 2023</p>
+        </div>
+        <div class="di-blood" style="background:var(--dark-navy)">AB</div>
+      </div>
+      <button class="btn-voir"><i class="fas fa-eye"></i> Voir Dossier</button>
+    </div>
+    <div class="donor-item">
+      <div class="di-top">
+        <div class="di-avatar" style="display:flex;align-items:center;justify-content:center;font-size:20px"><i class="fas fa-male"></i></div>
+        <div class="di-info">
+          <h4>Sophie Bernard</h4>
+          <p>Dernier don : 15 Fév. 2024</p>
+        </div>
+        <div class="di-blood">O-</div>
+      </div>
+      <button class="btn-voir"><i class="fas fa-eye"></i> Voir Dossier</button>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('admin-home')"><div class="nav-icon"><i class="fas fa-home"></i></div><div class="nav-label">Accueil</div></div>
+    <div class="nav-item active"><div class="nav-icon"><i class="fas fa-tint"></i></div><div class="nav-label">Stocks</div></div>
+    <div class="nav-center" onclick="showScreen('scanner-page')"><div class="nav-icon"><i class="fas fa-camera"></i></div></div>
+    <div class="nav-item" onclick="showScreen('agenda-page')"><div class="nav-icon"><i class="fas fa-calendar"></i></div><div class="nav-label">Agenda</div></div>
+    <div class="nav-item" onclick="showScreen('settings-page')"><div class="nav-icon"><i class="fas fa-cog"></i></div><div class="nav-label">Paramètres</div></div>
+  </div>
+</div>
+
+<!-- ===== SCANNER PAGE ===== -->
+<div class="screen" id="scanner-page" style="background:var(--dark)">
+  <div class="scanner-topbar">
+    <button class="topbar-back" style="background:rgba(255,255,255,0.1);color:#fff" onclick="showScreen('admin-home')">←</button>
+    <span class="topbar-title" style="color:#fff">HEMOLINK</span>
+    <div style="width:34px"></div>
+  </div>
+  <div style="text-align:center;color:#fff;margin-bottom:16px">
+    <h2 style="font-family:'Poppins';font-weight:700;font-size:22px;margin-bottom:6px">Validation d'arrivée</h2>
+    <p style="font-size:13px;color:#aaa;padding:0 30px">Scannez le code du donneur pour valider son arrivée</p>
+  </div>
+  <div class="scanner-area">
+    <div class="scanner-inner" style="width:100%;height:100%;position:relative">
+      <div class="scanner-cam">
+        <span style="font-size:36px;opacity:0.3">📸</span>
+      </div>
+      <div class="scan-line" style="top:50%"></div>
+    </div>
+  </div>
+  <div class="scanner-actions">
+    <div class="scan-action-btn">
+      <div class="sab-icon grey"><i class="fa-solid fa-file-image"></i></div>
+      <span>Galerie</span>
+    </div>
+    <div class="scan-action-btn" onclick="showScreen('scan-result')">
+      <div class="sab-icon red"><i class="fas fa-camera"></i></div>
+      <span>Scanner</span>
+    </div>
+    <div class="scan-action-btn">
+      <div class="sab-icon dark"><i class="fa fa-code"></i></div>
+      <span>Flash</span>
+    </div>
+  </div>
+  <div class="scanner-hint">
+    <span style="font-size:20px;color:var(--red)">ℹ</span>
+    <p>Conseil de scan<br>Maintenez le téléphone à environ 15cm du code.</p>
+  </div>
+</div>
+
+<!-- ===== SCAN RESULT ===== -->
+<div class="screen" id="scan-result" style="background:rgba(0,0,0,0.6);justify-content:flex-end">
+  <div class="scan-modal">
+    <div class="scan-modal-top">
+      <button class="modal-close" onclick="showScreen('scanner-page')">✕</button>
+    </div>
+    <div class="scan-success-icon"><i class="fas fa-sign-out-alt"></i></div>
+    <h3>Scan Réussi !</h3>
+    <p class="scan-sub">Le donneur a été identifié avec succès dans la base de données</p>
+    <div class="scan-donor-card">
+      <div style="width:50px;height:50px;border-radius:50%;background:var(--grey2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-male"></i></div>
+      <div class="sdc-info">
+        <h4>Alex Johnson</h4>
+        <p>Donneur régulier</p>
+        <p>Dernier don : Mars 2022</p>
+        <p>Statut : <strong style="color:var(--green)">Disponible</strong></p>
+      </div>
+      <div class="blood-tag">O+</div>
+    </div>
+    <div class="scan-modal-actions">
+      <button class="btn-valider" onclick="showScreen('donors-page')"><i class="fas fa-sign-out-alt"></i> Valider l'Arrivée</button>
+      <button class="btn-dossier" onclick="showScreen('donors-page')"><i class="fas fa-history"></i> Voir le Dossier Complet</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== URGENCY PAGE ===== -->
+<div class="screen pb-100" id="urgency-page">
+  <div class="topbar">
+    <button class="topbar-back" onclick="showScreen('admin-home')">←</button>
+    <span class="topbar-title">Lancer un appel d'urgence</span>
+    <div style="width:34px"></div>
+  </div>
+  <div class="urgency-form">
+    <div class="urgency-section">
+      <h3><i class="fas fa-tint"></i> Groupes sanguins requis</h3>
+      <div class="blood-grid">
+        <div class="blood-chip selected" onclick="toggleChip(this)">A+</div>
+        <div class="blood-chip" onclick="toggleChip(this)">A-</div>
+        <div class="blood-chip" onclick="toggleChip(this)">B+</div>
+        <div class="blood-chip" onclick="toggleChip(this)">B-</div>
+        <div class="blood-chip" onclick="toggleChip(this)">AB+</div>
+        <div class="blood-chip" onclick="toggleChip(this)">AB-</div>
+        <div class="blood-chip" onclick="toggleChip(this)">O+</div>
+        <div class="blood-chip" onclick="toggleChip(this)">O-</div>
+      </div>
+    </div>
+    <div class="urgency-section">
+      <h3><i class="fa-solid fa-bolt-lightning"></i> Niveau d'urgence</h3>
+      <div class="level-grid">
+        <div class="level-chip" onclick="selectLevel(this,'modere')">Modéré</div>
+        <div class="level-chip selected urgent" onclick="selectLevel(this,'urgent')">Urgent</div>
+        <div class="level-chip" onclick="selectLevel(this,'critique')">Critique</div>
+      </div>
+    </div>
+    <div class="urgency-section">
+      <h3><i class="fas fa-map-marker-alt"></i> Rayon d'action &nbsp; <span style="color:var(--red);font-weight:700">10 km</span></h3>
+      <div class="range-row">
+        <span style="font-size:12px;color:var(--grey3)">5km</span>
+        <input class="range-input" type="range" min="5" max="50" value="10" style="flex:1;accent-color:var(--red)">
+        <span style="font-size:12px;color:var(--grey3)">50km</span>
+      </div>
+    </div>
+    <div class="urgency-section">
+      <h3><i class="fa-solid fa-memo"></i> Message personnalisé</h3>
+      <textarea class="message-input" placeholder="Ex: Raison urgent de sang O- pour une opération critique à l'Hôpital Central..."></textarea>
+    </div>
+    <button class="btn-diffuse" onclick="showScreen('admin-notifs')">📡 Diffuser l'alerte</button>
+    <div class="urgency-note">L'alerte sera envoyée immédiatement aux donneurs correspondant aux critères dans la région sélectionnée.</div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('admin-home')"><div class="nav-icon"><i class="fas fa-home"></i></div><div class="nav-label">Accueil</div></div>
+    <div class="nav-item" onclick="showScreen('stocks-page')"><div class="nav-icon"><i class="fas fa-tint"></i></div><div class="nav-label">Stocks</div></div>
+    <div class="nav-center" onclick="showScreen('scanner-page')"><div class="nav-icon"><i class="fas fa-camera"></i></div></div>
+    <div class="nav-item" onclick="showScreen('agenda-page')"><div class="nav-icon"><i class="fas fa-calendar"></i></div><div class="nav-label">Agenda</div></div>
+    <div class="nav-item" onclick="showScreen('settings-page')"><div class="nav-icon"><i class="fas fa-cog"></i></div><div class="nav-label">Paramètres</div></div>
+  </div>
+</div>
+
+<!-- ===== ADMIN NOTIFICATIONS ===== -->
+<div class="screen pb-100" id="admin-notifs">
+  <div class="topbar">
+    <button class="topbar-back" onclick="showScreen('admin-home')">←</button>
+    <span class="topbar-title">Notifications</span>
+    <span style="font-size:12px;color:var(--red);font-weight:700;cursor:pointer">Tout lire</span>
+  </div>
+  <div class="notif-tabs">
+    <div class="notif-tab active">Toutes</div>
+    <div class="notif-tab">Urgences</div>
+    <div class="notif-tab">Rappels</div>
+    <div class="notif-tab">Dons</div>
+  </div>
+  <div class="notif-date-header">Aujourd'hui</div>
+  <div class="notif-item urgent">
+    <div class="ni-row">
+      <div class="ni-icon-wrap urg"><i class="fas fa-exclamation-triangle"></i>️</div>
+      <div class="ni-content">
+        <h4>Urgent : Besoin de sang O-</h4>
+        <p>L'Hôpital Central de votre groupe sanguin pour une intervention critique.</p>
+        <button class="btn-jr" onclick="showScreen('urgent-detail')">Je m'y rends</button>
+      </div>
+      <div class="ni-time"><span class="badge-now">MAINTENANT</span></div>
+    </div>
+  </div>
+  <div class="notif-item">
+    <div class="ni-row">
+      <div class="ni-icon-wrap cal"><i class="fas fa-calendar"></i></div>
+      <div class="ni-content">
+        <h4>Rappel de don</h4>
+        <p>Votre don est prévu demain à 10h au Centre de Transfusion. N'oubliez pas de bien vous hydrater.</p>
+      </div>
+      <div class="ni-time" style="font-size:10px;color:var(--grey3)">11h34</div>
+    </div>
+  </div>
+  <div class="notif-date-header">Hier</div>
+  <div class="notif-item">
+    <div class="ni-row">
+      <div class="ni-icon-wrap ok"><i class="fas fa-sign-out-alt"></i></div>
+      <div class="ni-content">
+        <h4>Don validé</h4>
+        <p>Merci ! Votre don du 12 Octobre a été traité avec succès. Vous avez sauvé jusqu'à 3 vies.</p>
+      </div>
+      <div class="ni-time" style="font-size:10px;color:var(--grey3)">Hier</div>
+    </div>
+  </div>
+  <div class="notif-item">
+    <div class="ni-row">
+      <div class="ni-icon-wrap alert"><i class="fas fa-exclamation-triangle"></i></div>
+      <div class="ni-content">
+        <h4>Alerte Stock Bas : A+</h4>
+        <p>Les réserves de groupe A+ sont actuellement faibles dans votre région.</p>
+      </div>
+      <div class="ni-time" style="font-size:10px;color:var(--grey3)">Hier</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SETTINGS PAGE ===== -->
+<div class="screen pb-100" id="settings-page">
+  <div class="topbar">
+    <button class="topbar-back" onclick="showScreen('admin-home')">←</button>
+    <span class="topbar-title">Paramètres</span>
+    <div style="width:34px"></div>
+  </div>
+  <div class="settings-section-title">COMPTE</div>
+  <div class="settings-group">
+    <div class="settings-item">
+      <div class="si-icon red"><i class="fas fa-user"></i></div>
+      <div class="si-content"><h4>Profil</h4><p>Modifier vos informations personnelles</p></div>
+      <div class="si-right"><span class="si-arrow">›</span></div>
+    </div>
+    <div class="settings-item">
+      <div class="si-icon blue"><i class="fas fa-lock"></i></div>
+      <div class="si-content"><h4>Sécurité & Confidentialité</h4><p>Mot de passe, authentification 2FA</p></div>
+      <div class="si-right"><span class="si-arrow">›</span></div>
+    </div>
+  </div>
+  <div class="settings-section-title">PRÉFÉRENCES</div>
+  <div class="settings-group">
+    <div class="settings-item">
+      <div class="si-icon orange"><i class="fas fa-bell"></i></div>
+      <div class="si-content"><h4>Notifications</h4><p>Alertes de don, rappels</p></div>
+      <div class="si-right"><span class="si-arrow">›</span></div>
+    </div>
+    <div class="settings-item">
+      <div class="si-icon purple"><i class="fas fa-moon"></i></div>
+      <div class="si-content"><h4>Mode sombre</h4><p>Adapter l'affichage</p></div>
+      <div class="si-right">
+        <div class="toggle" onclick="this.classList.toggle('off')"><div class="toggle-dot"></div></div>
+      </div>
+    </div>
+    <div class="settings-item">
+      <div class="si-icon green"><i class="fa-solid fa-globe"></i></div>
+      <div class="si-content"><h4>Langue</h4><p>Français (FR)</p></div>
+      <div class="si-right"><span class="si-arrow">›</span></div>
+    </div>
+  </div>
+  <div class="settings-section-title">ASSISTANCE</div>
+  <div class="settings-group">
+    <div class="settings-item">
+      <div class="si-icon blue"><i class="fa-solid fa-question"></i></div>
+      <div class="si-content"><h4>Aide & Support</h4></div>
+      <div class="si-right"><span class="si-arrow">›</span></div>
+    </div>
+    <div class="settings-item">
+      <div class="si-icon grey">ℹ</div>
+      <div class="si-content"><h4>À propos de Hemolink</h4></div>
+      <div class="si-right"><span class="si-arrow">›</span></div>
+    </div>
+  </div>
+  <div style="padding: 20px">
+    <button class="btn-logout" onclick="showScreen('onboarding')"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+  </div>
+  <div class="version-text">Version 2.4.0 — Hemolink © 2024</div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('admin-home')"><div class="nav-icon"><i class="fas fa-home"></i></div><div class="nav-label">Accueil</div></div>
+    <div class="nav-item" onclick="showScreen('stocks-page')"><div class="nav-icon"><i class="fas fa-tint"></i></div><div class="nav-label">Stocks</div></div>
+    <div class="nav-center" onclick="showScreen('scanner-page')"><div class="nav-icon"><i class="fas fa-camera"></i></div></div>
+    <div class="nav-item" onclick="showScreen('agenda-page')"><div class="nav-icon"><i class="fas fa-calendar"></i></div><div class="nav-label">Agenda</div></div>
+    <div class="nav-item active"><div class="nav-icon"><i class="fas fa-cog"></i></div><div class="nav-label">Paramètres</div></div>
+  </div>
+</div>
+
+<!-- ===== ADMIN CENTER PROFILE ===== -->
+<div class="screen pb-100" id="center-profile">
+  <div class="topbar">
+    <button class="topbar-back" onclick="showScreen('admin-home')">←</button>
+    <span class="topbar-title">Profil Centre de Santé</span>
+    <div class="topbar-bell"><i class="fas fa-bell"></i><div class="bell-dot"></div></div>
+  </div>
+  <div style="padding:20px;text-align:center">
+    <div style="width:80px;height:80px;background:var(--grey2);border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:36px"><i class="fas fa-hospital"></i></div>
+    <div style="font-family:'Poppins';font-weight:700;font-size:20px;color:var(--text);margin-bottom:4px">Hôpital Central</div>
+    <div style="font-size:13px;color:var(--red);font-weight:700;margin-bottom:4px">Licence Médicale</div>
+    <div style="font-size:13px;color:var(--red);margin-bottom:4px">#HEMO-2024-88</div>
+    <div style="font-size:12px;color:var(--grey3)"><i class="fas fa-map-marker-alt"></i> Ville de Paris, France</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px 20px">
+    <div style="background:var(--grey);border-radius:var(--radius);padding:16px;text-align:center">
+      <div style="font-family:'Poppins';font-weight:800;font-size:28px;color:var(--text)">128</div>
+      <div style="font-size:11px;color:var(--grey3);text-transform:uppercase;font-weight:700">Dons reçus ce mois</div>
+    </div>
+    <div style="background:var(--grey);border-radius:var(--radius);padding:16px;text-align:center">
+      <div style="font-family:'Poppins';font-weight:800;font-size:28px;color:var(--red)">14</div>
+      <div style="font-size:11px;color:var(--grey3);text-transform:uppercase;font-weight:700">Alertes lancées</div>
+    </div>
+  </div>
+  <div style="background:#fff;margin:0 20px 20px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)">
+    <div style="padding:14px 16px;font-family:'Poppins';font-weight:700;font-size:14px;color:var(--text2);border-bottom:1px solid var(--grey2)">GESTION DU CENTRE</div>
+    <div class="menu-item"><div class="mi-icon blue">ℹ</div><div class="mi-text"><h4>Informations du centre</h4><p>Nom, horaires, adresse</p></div><div class="mi-arrow">›</div></div>
+    <div class="menu-item"><div class="mi-icon red">👥</div><div class="mi-text"><h4>Gestion du personnel</h4><p>Équipe, planning</p></div><div class="mi-arrow">›</div></div>
+    <div class="menu-item" onclick="showScreen('settings-page')"><div class="mi-icon grey"><i class="fas fa-cog"></i></div><div class="mi-text"><h4>Paramètres de l'application</h4><p>Notifications, préférences</p></div><div class="mi-arrow">›</div></div>
+  </div>
+  <div style="padding:0 20px 30px">
+    <button class="btn-logout" onclick="showScreen('onboarding')"><i class="fas fa-sign-out-alt"></i> Déconnexion — Fermer la session sécurisée</button>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="showScreen('admin-home')"><div class="nav-icon"><i class="fas fa-home"></i></div><div class="nav-label">Accueil</div></div>
+    <div class="nav-item" onclick="showScreen('stocks-page')"><div class="nav-icon"><i class="fas fa-tint"></i></div><div class="nav-label">Stocks</div></div>
+    <div class="nav-center" onclick="showScreen('scanner-page')"><div class="nav-icon"><i class="fas fa-camera"></i></div></div>
+    <div class="nav-item" onclick="showScreen('agenda-page')"><div class="nav-icon"><i class="fas fa-calendar"></i></div><div class="nav-label">Agenda</div></div>
+    <div class="nav-item" onclick="showScreen('settings-page')"><div class="nav-icon"><i class="fas fa-cog"></i></div><div class="nav-label">Paramètres</div></div>
+  </div>
+</div>
+
+<!-- ===== NEW DON MODAL ===== -->
+<div id="new-don-modal" style="display:none;position:absolute;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;flex-direction:column;justify-content:flex-end">
+  <div class="modal-sheet">
+    <div class="modal-drag"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <h2 style="margin-bottom:0">Nouveau Don</h2>
+      <button class="modal-close" onclick="closeNewDon()">✕</button>
+    </div>
+    <div class="don-type-item" onclick="showScreen('donate-page');closeNewDon()">
+      <div class="dti-icon red"><i class="fas fa-tint"></i></div>
+      <div class="dti-content">
+        <h4>Don de Sang Total</h4>
+        <p>Aidez les blessés et des malades au quotidien.</p>
+      </div>
+      <span class="dti-arrow">›</span>
+    </div>
+    <div class="don-type-item">
+      <div class="dti-icon blue"><i class="fas fa-balance-scale"></i></div>
+      <div class="dti-content">
+        <h4>Don de Plasma</h4>
+        <p>Aidez les grands brûlés et les patients immunodéficients.</p>
+      </div>
+      <span class="dti-arrow">›</span>
+    </div>
+    <div class="don-type-item">
+      <div class="dti-icon purple"><i class="fas fa-microscope"></i></div>
+      <div class="dti-content">
+        <h4>Don de Plaquettes</h4>
+        <p>Aidez les patients atteints de leucémie ou de cancers.</p>
+      </div>
+      <span class="dti-arrow">›</span>
+    </div>
+    <button class="btn-prendre-rdv" onclick="showScreen('agenda-page');closeNewDon()"><i class="fas fa-calendar"></i> Prendre un rendez-vous</button>
+  </div>
+</div>
+
+</div><!-- end phone -->
+
+<script>
+const allScreens = ['splash','onboarding','login','register-donor','register-center',
+  'donor-home','donate-page','map-page','history-page','profile-page','notif-page',
+  'urgent-detail','don-detail','admin-home','stocks-page','agenda-page','donors-page',
+  'scanner-page','scan-result','urgency-page','admin-notifs','settings-page',
+  'center-profile'];
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) {
+    el.classList.add('active');
+    el.scrollTop = 0;
+  }
+}
+
+function openNewDon() {
+  const m = document.getElementById('new-don-modal');
+  m.style.display = 'flex';
+}
+function closeNewDon() {
+  const m = document.getElementById('new-don-modal');
+  m.style.display = 'none';
+}
+
+function switchHistTab(tab) {
+  document.getElementById('tab-dons').classList.toggle('active', tab==='dons');
+  document.getElementById('tab-certs').classList.toggle('active', tab==='certs');
+  document.getElementById('hist-dons-panel').style.display = tab==='dons' ? 'block' : 'none';
+  document.getElementById('hist-certs-panel').style.display = tab==='certs' ? 'block' : 'none';
+}
+
+function toggleChip(el) {
+  el.classList.toggle('selected');
+}
+function selectLevel(el, type) {
+  el.parentElement.querySelectorAll('.level-chip').forEach(c => c.classList.remove('selected','modere','urgent','critique'));
+  el.classList.add('selected', type);
+}
+
+// Splash auto-advance
+setTimeout(() => showScreen('onboarding'), 2500);
+</script>
+</body>
+</html>
